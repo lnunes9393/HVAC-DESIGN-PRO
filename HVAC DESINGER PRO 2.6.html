@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 HVAC Designer Pro V.26 - Sistema Avançado NBR 16401</title>
+<style>
+    /* Estilos CSS existentes */
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;color:#333;padding-bottom: 60px; /* Espaço para o rodapé */}
+    .container{max-width:1600px;margin:0 auto;padding:20px}
+    .header{background:rgba(255,255,255,0.95);border-radius:15px;padding:30px;text-align:center;margin-bottom:30px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+    .header h1{color:#2c3e50;font-size:2.8em;margin-bottom:10px}
+    .badge{background:linear-gradient(45deg,#FF6B6B,#FF8E53);color:white;padding:8px 20px;border-radius:25px;font-weight:bold;display:inline-block;margin:10px 5px;font-size:0.9em}
+    .warning{background:linear-gradient(45deg,#4CAF50,#45a049);color:white;padding:20px;border-radius:10px;margin-bottom:30px;text-align:center}
+    .tabs{display:flex;background:rgba(255,255,255,0.1);border-radius:10px;padding:5px;margin-bottom:20px;flex-wrap:wrap}
+    .tab{flex:1;padding:12px;background:transparent;border:none;color:white;cursor:pointer;border-radius:8px;transition:all 0.3s ease;min-width:150px;margin:2px}
+    .tab.active,.tab:hover{background:rgba(255,255,255,0.2)}
+    .content{background:rgba(255,255,255,0.95);border-radius:15px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+    .section{display:none}
+    .section.active{display:block}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-bottom:20px}
+    .card{background:#f8f9fa;padding:20px;border-radius:10px;border:1px solid #dee2e6;position:relative}
+    .card h3{color:#495057;margin-bottom:15px;display:flex;align-items:center}
+    .card h3::before{content:"📋";margin-right:8px}
+    .input-group{margin-bottom:15px}
+    .input-group label{display:block;margin-bottom:5px;font-weight:500;color:#495057}
+    .input-group input,.input-group select{width:100%;padding:10px;border:1px solid #ced4da;border-radius:5px;font-size:14px}
+    .input-group-checkbox {display: flex; align-items: center; gap: 10px; }
+    .input-group-checkbox label { margin-bottom: 0; }
+    .btn{background:linear-gradient(45deg,#007bff,#0056b3);color:white;padding:12px 24px;border:none;border-radius:8px;cursor:pointer;font-size:16px;font-weight:500;transition:all 0.3s ease;width:100%;margin-top:10px}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,123,255,0.4)}
+    .btn-success{background:linear-gradient(45deg,#28a745,#20c997)}
+    .btn-warning{background:linear-gradient(45deg,#ffc107,#fd7e14)}
+    .btn-danger{background:linear-gradient(45deg,#dc3545,#e83e8c)}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:20px}
+    .stat{background:white;padding:15px;border-radius:8px;text-align:center;border-left:4px solid #007bff}
+    .stat-value{font-size:1.4em;font-weight:bold;color:#007bff;margin-bottom:5px}
+    .stat-label{color:#6c757d;font-size:0.85em}
+    .results{display:none;margin-top:20px;padding:20px;background:#e8f5e8;border-radius:10px;border-left:4px solid #28a745}
+    .floor-card{background:linear-gradient(135deg,#e3f2fd,#f3e5f5);border:2px solid #2196f3;margin-bottom:20px}
+    .room-card{background:linear-gradient(135deg,#fff3e0,#fce4ec);border:1px solid #ff9800;margin:10px 0;padding:15px}
+    .equipment-list{background:#f8f9fa;padding:10px;border-radius:5px;margin:10px 0;max-height:200px;overflow-y:auto}
+    .equipment-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #dee2e6;background:white;margin:5px 0;border-radius:3px}
+    .remove-btn{background:#dc3545;color:white;border:none;border-radius:3px;padding:4px 8px;cursor:pointer;font-size:12px}
+    .summary-card{background:linear-gradient(135deg,#e8f5e8,#e1f5fe);border:2px solid #4caf50;padding:20px;border-radius:10px;margin:15px 0}
+    .level-indicator{position:absolute;top:10px;right:10px;background:#007bff;color:white;padding:5px 10px;border-radius:15px;font-size:12px;font-weight:bold}
+    .calculation-tree{background:#f8f9fa;padding:15px;border-radius:8px;margin:10px 0;border-left:4px solid #6c757d}
+    .tree-item{margin:5px 0;padding:8px;background:white;border-radius:3px;display:flex;justify-content:space-between}
+    .mini-tabs{display:flex;margin-bottom:15px}
+    .mini-tab{padding:8px 15px;background:#e9ecef;border:none;cursor:pointer;border-radius:5px;margin-right:5px;font-size:14px}
+    .mini-tab.active{background:#007bff;color:white}
+    /* Estilos para o modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.4);
+        justify-content: center;
+        align-items: center;
+    }
+    .modal-content {
+        background-color: #fefefe;
+        margin: auto;
+        padding: 20px;
+        border: 1px solid #888;
+        border-radius: 10px;
+        width: 80%;
+        max-width: 600px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+    .modal-content h3 {
+        color: #2c3e50;
+        margin-bottom: 15px;
+    }
+    .modal-content p {
+        margin-bottom: 20px;
+        color: #555;
+        white-space: pre-wrap;
+    }
+    .modal-footer {
+        text-align: right;
+    }
+    .modal-footer button {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1em;
+    }
+    .modal-footer button:hover {
+        background-color: #0056b3;
+    }
+    .analysis-item {
+        background: #f0f8ff;
+        border: 1px solid #add8e6;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .analysis-item-info {
+        flex-grow: 1;
+        margin-right: 10px;
+    }
+    .analysis-item-info h4 {
+        margin-bottom: 5px;
+        color: #2c3e50;
+    }
+    .analysis-item-info p {
+        font-size: 0.9em;
+        color: #555;
+    }
+    .analysis-item-actions button {
+        margin-left: 10px;
+        padding: 8px 15px;
+        border-radius: 5px;
+        font-size: 0.9em;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    .analysis-item-actions .load-btn {
+        background-color: #28a745;
+        color: white;
+        border: none;
+    }
+    .analysis-item-actions .load-btn:hover {
+        background-color: #218838;
+    }
+    .analysis-item-actions .delete-btn {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+    }
+    .analysis-item-actions .delete-btn:hover {
+        background-color: #c82333;
+    }
+    /* Estilo do Rodapé */
+    .footer {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        color: white;
+        text-align: center;
+        padding: 10px 0;
+        font-size: 0.9em;
+        z-index: 1001;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+    th, td {
+        padding: 8px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+    th {
+        background-color: #007bff;
+        color: white;
+    }
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+    .secondary-duct-card {
+        background: #e0f7fa;
+        border: 1px solid #00bcd4;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 15px;
+        position: relative;
+    }
+    .secondary-duct-card h4 {
+        color: #00798a;
+        margin-bottom: 10px;
+    }
+    .secondary-duct-card .remove-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        font-size: 1.2em;
+    }
+    .room-connection-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+        padding: 5px;
+        background: #f0f8ff;
+        border-radius: 5px;
+    }
+    .room-connection-item select, .room-connection-item input {
+        flex-grow: 1;
+        padding: 8px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    .room-connection-item .remove-btn {
+        position: static;
+        width: auto;
+        height: auto;
+        border-radius: 5px;
+        font-size: 0.9em;
+        padding: 5px 10px;
+    }
+    .simulation-point-item {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
+        padding: 10px;
+        border: 1px solid #b3e5fc;
+        border-radius: 8px;
+        background-color: #e1f5fe;
+        align-items: center;
+    }
+    .simulation-point-item input {
+        flex: 1;
+        min-width: 120px;
+    }
+    .simulation-point-item button {
+        width: auto;
+        padding: 5px 10px;
+        margin-top: 0;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🚀 HVAC Designer Pro V.26</h1>
+        <div>
+            <span class="badge">Versão Estável</span>
+            <span class="badge">Histórico Local</span>
+            <span class="badge">Comparativo de Sistemas</span>
+            <span class="badge">NBR 16401 Completa</span>
+        </div>
+        <p style="margin-top:15px;color:#2c3e50;font-size:1.1em">
+            🏢 Configuração Sala por Sala • 📱 Equipamentos Específicos • 🌡️ Carga Térmica Detalhada • 💨 Dimensionamento de Dutos • 🇧🇷 NBR 16401
+        </p>
+    </div>
+    <div class="warning">
+        <h3>✨ HVAC DESIGNER PRO V.26 - PLATAFORMA DE PROJETO E ANÁLISE</h3>
+        <p>📋 Baseado na NBR 16401 • 🏢 Cálculo Sala por Sala • 📱 Equipamentos Específicos • 💨 Dimensionamento Completo de Dutos e Grelhas</p>
+    </div>
+    <div class="tabs">
+        <button class="tab" onclick="showSection('projeto')">🏗️ Projeto</button>
+        <button class="tab" onclick="showSection('sistemas')">⚙️ Sistemas</button>
+        <button class="tab" onclick="showSection('pavimentos')">🏢 Pavimentos</button>
+        <button class="tab" onclick="showSection('calculos')">🧮 Cálculos</button>
+        <button class="tab" onclick="showSection('filtragem')">🌬️ Filtragem</button>
+        <button class="tab" onclick="showSection('exaustao')">💨 Exaustão</button> <!-- NEW TAB FOR EXHAUSTION -->
+        <button class="tab" onclick="showSection('relatorios')">📊 Relatórios</button>
+        <button class="tab" onclick="showSection('simulacao')">🌡️ Simulação</button>
+        <button class="tab" onclick="showSection('historico')">💾 Histórico</button>
+    </div>
+    <div class="content">
+
+        <!-- SEÇÃO PROJETO -->
+        <div id="projeto" class="section active">
+            <h2>🏗️ Configuração do Projeto NBR 16401</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Dados Gerais do Projeto</h3>
+                    <div class="input-group">
+                        <label>Nome do Projeto:</label>
+                        <input type="text" id="projectName" placeholder="Ex: Edifício Comercial Alpha" onchange="updateProjectData('name', this.value)">
+                    </div>
+                     <div class="input-group">
+                        <label>Tipo de Edificação:</label>
+                        <select id="buildingType" onchange="updateProjectData('type', this.value)">
+                            <option value="escritorio">Escritório</option>
+                            <option value="comercial">Comercial</option>
+                            <option value="educacional">Educacional</option>
+                            <option value="hospitalar">Hospitalar</option>
+                            <option value="industrial">Industrial</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Região:</label>
+                        <select id="region" onchange="updateProjectData('region', this.value)">
+                            <option value="Norte">Norte</option>
+                            <option value="Nordeste">Nordeste</option>
+                            <option value="Centro-Oeste">Centro-Oeste</option>
+                            <option value="Sudeste">Sudeste</option>
+                            <option value="Sul">Sul</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Material das Paredes:</label>
+                        <select id="wallMaterial" onchange="updateProjectData('wallMaterial', this.value)">
+                            <option value="concreto">Concreto Armado</option>
+                            <option value="tijolo">Alvenaria de Tijolo</option>
+                            <option value="drywall">Drywall</option>
+                            <option value="bloco">Bloco de Concreto</option>
+                            <option value="madeira">Madeira</option>
+                            <option value="steel">Steel Frame</option>
+                        </select>
+                    </div>
+                    <!-- NOVO CAMPO: Densidade Local do Ar -->
+                    <div class="input-group">
+                        <label for="localAirDensity">Densidade Local do Ar (kg/m³):</label>
+                        <input type="number" id="localAirDensity" step="0.01" value="1.2" onchange="updateProjectData('localAirDensity', parseFloat(this.value) || 1.2)">
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Configuração de Pavimentos</h3>
+                    <div class="input-group">
+                        <label>Número de Pavimentos:</label>
+                        <input type="number" id="totalFloors" min="1" max="50" value="1" onchange="updateProjectData('totalFloors', parseInt(this.value) || 1)">
+                    </div>
+                    <div class="input-group">
+                        <label>Pé-direito Padrão (m):</label>
+                        <input type="number" id="standardHeight" step="0.1" value="2.8" onchange="updateProjectData('standardHeight', parseFloat(this.value) || 2.8)">
+                    </div>
+                    <div class="input-group">
+                        <label>Área Total do Edifício (m²):</label>
+                        <input type="number" id="totalArea" placeholder="1000" onchange="updateProjectData('totalArea', parseFloat(this.value) || 0)">
+                    </div>
+                     <div class="input-group-checkbox">
+                        <input type="checkbox" id="isVAV" onchange="updateProjectData('isVAV', this.checked)">
+                        <label for="isVAV">Sistema VAV (Volume de Ar Variável)?</label>
+                    </div>
+                    <div class="input-group">
+                        <label>Fator de Diversidade de Ocupação (D):</label>
+                        <input type="number" id="diversityFactor" step="0.05" min="0" max="1" value="1.0" onchange="updateProjectData('diversityFactor', parseFloat(this.value) || 1.0)">
+                    </div>
+                    <button class="btn btn-success" onclick="generateFloors()">🏢 Gerar Estrutura de Pavimentos</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO SISTEMAS -->
+        <div id="sistemas" class="section">
+            <h2>⚙️ Seleção e Comparativo de Sistemas</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Seleção do Tipo de Sistema Principal</h3>
+                    <div class="input-group">
+                        <label for="systemType">Selecione o sistema para análise e dimensionamento:</label>
+                        <select id="systemType" onchange="updateSystemType(this.value)">
+                            <option value="vrf">VRF (Fluxo de Refrigerante Variável)</option>
+                            <option value="chiller">Água Gelada (Chiller)</option>
+                            <option value="split">Expansão Direta (Splits)</option>
+                        </select>
+                    </div>
+                     <button class="btn btn-success" onclick="runSystemComparison()">📊 Comparar Equipamentos</button>
+                </div>
+                <div class="card" style="grid-column: span 1 / span 2;">
+                    <h3>Comparativo de Equipamentos</h3>
+                    <div id="systemComparisonContent" class="results" style="display:block;">
+                        <p>Execute os cálculos na aba 'Cálculos' e depois clique em 'Comparar Equipamentos' para ver as sugestões.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO PAVIMENTOS -->
+        <div id="pavimentos" class="section">
+            <h2>🏢 Configuração Detalhada por Pavimento</h2>
+            <div id="floorsContainer">
+                <div class="card" style="text-align:center;padding:40px">
+                    <h3>🏗️ Configure o projeto primeiro</h3>
+                    <p>Vá para a aba "🏗️ Projeto" e clique em "Gerar Estrutura de Pavimentos"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO CÁLCULOS -->
+        <div id="calculos" class="section">
+            <h2>🧮 Cálculos Térmicos e de Ventilação</h2>
+            <div class="mini-tabs">
+                <button class="mini-tab active" onclick="showCalculationLevel('sala')">📋 Por Sala</button>
+                <button class="mini-tab" onclick="showCalculationLevel('pavimento')">🏢 Por Pavimento</button>
+                <button class="mini-tab" onclick="showCalculationLevel('global')">🌍 Global</button>
+            </div>
+            <div id="calculationContent">
+                <div class="card" style="text-align:center;padding:40px">
+                    <h3>🧮 Nenhum cálculo disponível!</h3>
+                    <p>Configure pavimentos e salas e clique em "⚡ Executar Cálculos Completos".</p>
+                    <button class="btn btn-warning" onclick="calculateAllLevels()">⚡ Executar Cálculos Completos</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO FILTRAGEM -->
+        <div id="filtragem" class="section">
+            <h2>🌬️ Dimensionamento de Filtragem de Ar (NBR 16401-3, Item 6)</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Parâmetros de Entrada</h3>
+                    <div class="input-group">
+                        <label for="outdoorPM25">Concentração de PM2.5 no Ar Externo (μg/m³):</label>
+                        <input type="number" id="outdoorPM25" value="75" onchange="updateFiltrationData('outdoorPM25', parseFloat(this.value) || 0)">
+                    </div>
+                    <div class="input-group">
+                        <label for="desiredPM25">Concentração de PM2.5 Desejada no Ambiente (μg/m³):</label>
+                        <input type="number" id="desiredPM25" value="25" onchange="updateFiltrationData('desiredPM25', parseFloat(this.value) || 0)">
+                    </div>
+                    <div class="input-group">
+                        <label for="internalGenerationPM25">Geração Interna de PM2.5 (μg/(h.m²)):</label>
+                        <input type="number" id="internalGenerationPM25" value="50" onchange="updateFiltrationData('internalGenerationPM25', parseFloat(this.value) || 0)">
+                    </div>
+                    <button class="btn btn-success" onclick="calculateFilterClass()">🔍 Calcular Classe de Filtragem</button>
+                </div>
+                <div class="card">
+                    <h3>Resultados e Recomendações</h3>
+                    <div id="filterResults" class="results" style="display:block;">
+                        <p>Preencha os parâmetros e clique em "Calcular" para obter a recomendação de filtros.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NOVA SEÇÃO: EXAUSTÃO (from previous request) -->
+        <div id="exaustao" class="section">
+            <h2>💨 Análise de Vazões de Exaustão Mínimas (NBR 16401-3, Tabela 2)</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Seleção do Ambiente</h3>
+                    <div class="input-group">
+                        <label for="exhaustRoomType">Ambiente Específico:</label>
+                        <select id="exhaustRoomType" onchange="window.updateExhaustUI()">
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="input-group" id="exhaustUnitsGroup" style="display:none;">
+                        <label for="exhaustUnits">Número de Unidades:</label>
+                        <input type="number" id="exhaustUnits" min="1" value="1">
+                    </div>
+                    <div class="input-group" id="exhaustAreaGroup" style="display:none;">
+                        <label for="exhaustArea">Área (m²):</label>
+                        <input type="number" id="exhaustArea" min="0.1" step="0.1" value="10">
+                    </div>
+                    <button class="btn btn-success" onclick="window.calculateExhaustRate()">⚡ Calcular Vazão de Exaustão</button>
+                </div>
+                <div class="card">
+                    <h3>Resultados da Exaustão</h3>
+                    <div id="exhaustResults" class="exhaust-result-card">
+                        <p style="text-align:center;">Selecione um ambiente e insira os dados para calcular a vazão de exaustão.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO RELATÓRIOS -->
+        <div id="relatorios" class="section">
+            <h2>📊 Relatórios Técnicos Detalhados</h2>
+            <div id="reportContent" class="results" style="padding: 20px; background-color: white; border-radius: 8px;">
+                 <p style="text-align:center;">Nenhum relatório gerado. Execute os cálculos e clique em um dos botões abaixo.</p>
+            </div>
+            <div class="grid" style="margin-top:20px;">
+                <button class="btn btn-success" onclick="generateRoomReport()">📄 Gerar Relatório por Sala</button>
+                <button class="btn btn-success" onclick="generateFloorReport()">📄 Gerar Relatório por Pavimento</button>
+                <button class="btn btn-success" onclick="generateGlobalReport()">📄 Gerar Relatório Global</button>
+                 <button class="btn" style="background: linear-gradient(45deg, #6c757d, #343a40);" onclick="generateDuctReport()">💨 Gerar Relatório de Dutos e Grelhas</button>
+            </div>
+
+            <!-- NOVOS CAMPOS PARA DIMENSIONAMENTO DE DUTOS E GRELHAS -->
+            <div class="card" style="margin-top:20px;">
+                <h3>Opções de Dimensionamento Detalhado</h3>
+                <div class="input-group">
+                    <label for="ductTypeSecondary">Tipo de Duto Secundário Padrão:</label>
+                    <select id="ductTypeSecondary" onchange="window.projectData.ductsAndGrilles.ductTypeSecondary = this.value">
+                        <option value="flexible">Flexível</option>
+                        <option value="rigid">Rígido</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="grilleFaceVelocity">Velocidade Máxima na Face da Grelha (m/s):</label>
+                    <input type="number" id="grilleFaceVelocity" step="0.1" value="2.5" onchange="validateNumericInput('grilleFaceVelocity', 1.5, 4.0, 'Velocidade na Face da Grelha inválida.', 'grilleFaceVelocity')">
+                </div>
+                <div class="input-group">
+                    <label for="flexibleDuctNominalDiameter">Diâmetro Nominal do Duto Flexível (mm) - Opcional:</label>
+                    <input type="number" id="flexibleDuctNominalDiameter" step="1" placeholder="Ex: 200" onchange="window.projectData.ductsAndGrilles.flexibleDuctNominalDiameter = this.value === '' ? null : parseFloat(this.value);">
+                    <p style="font-size:0.8em; color:#6c757d;">*Se preenchido, a velocidade no duto flexível será calculada com base neste diâmetro.</p>
+                </div>
+                <div class="input-group">
+                    <label for="fanOutletVelocity">Velocidade de Saída do Ventilador (m/s):</label>
+                    <input type="number" id="fanOutletVelocity" step="0.1" value="12.0" onchange="validateNumericInput('fanOutletVelocity', 8.0, 14.0, 'Velocidade de Saída do Ventilador inválida.', 'fanOutletVelocity')">
+                </div>
+            </div>
+
+            <!-- TABELA DE REFERÊNCIA DE VELOCIDADES (NB-10/1978) -->
+            <div class="card" style="margin-top:20px;">
+                <h3>Referências de Velocidades (NB-10/1978)</h3>
+                <p>As velocidades recomendadas e máximas para dutos de ar e equipamentos de sistemas de baixa pressão variam conforme a designação e o tipo de edificação.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Designação</th>
+                            <th>Tipo de Edificação</th>
+                            <th>Recomendada (m/s)</th>
+                            <th>Máxima (m/s)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td rowspan="3">Descarga do ventilador</td><td>Residências</td><td>5.00 - 8.00</td><td>8.50</td></tr>
+                        <tr><td>Escolas, teatros e edifícios públicos</td><td>6.50 - 10.00</td><td>11.00</td></tr>
+                        <tr><td>Prédios industriais</td><td>8.00 - 12.00</td><td>14.00</td></tr>
+                        <tr><td rowspan="3">Dutos principais</td><td>Residências</td><td>3.50 - 4.50</td><td>6.00</td></tr>
+                        <tr><td>Escolas, teatros e edifícios públicos</td><td>5.00 - 6.50</td><td>8.00</td></tr>
+                        <tr><td>Prédios industriais</td><td>6.00 - 9.00</td><td>10.00</td></tr>
+                        <tr><td rowspan="2">Ramais horizontais</td><td>Escolas, teatros e edifícios públicos</td><td>3.00 - 4.50</td><td>6.50</td></tr>
+                        <tr><td>Prédios industriais</td><td>4.00 - 5.00</td><td>9.00</td></tr>
+                        <tr><td rowspan="2">Ramais verticais</td><td>Escolas, teatros e edifícios públicos</td><td>2.50 - 3.50</td><td>6.00</td></tr>
+                        <tr><td>Prédios industriais</td><td>3.00 - 4.00</td><td>8.00</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-size:0.8em; margin-top:10px; color:#6c757d;">Fonte: Tabela 9.3, NB-10/1978.</p>
+            </div>
+
+            <!-- NOVA SEÇÃO PARA CONFIGURAÇÃO DE RAMAIS SECUNDÁRIOS -->
+            <div class="card" style="margin-top:20px;">
+                <h3>Configuração de Ramais Secundários Personalizados</h3>
+                <div id="secondaryDuctsConfig">
+                    <p style="text-align:center; color:#6c757d;">Por favor, configure os pavimentos e salas na aba "🏢 Pavimentos" primeiro para poder adicionar ramais secundários.</p>
+                </div>
+                <button class="btn" onclick="addSecondaryDuct()">➕ Adicionar Ramal Secundário</button>
+            </div>
+        </div>
+
+        <!-- SEÇÃO SIMULAÇÃO -->
+        <div id="simulacao" class="section">
+            <h2>🌡️ Simulação Climática Avançada</h2>
+            <div class="grid">
+                <div class="card" style="grid-column: span 1 / span 2;">
+                    <h3>🌍 Condições de Simulação Personalizadas</h3>
+                    <div id="customSimulationPoints">
+                        <p>Nenhuma condição de simulação adicionada. Clique em "➕ Adicionar Ponto de Simulação".</p>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; align-items: flex-end;">
+                        <div class="input-group" style="flex: 1; min-width: 100px;">
+                            <label for="newSimDay">Dia (1-31):</label>
+                            <input type="number" id="newSimDay" min="1" max="31" step="1" value="15">
+                        </div>
+                        <div class="input-group" style="flex: 1; min-width: 100px;">
+                            <label for="newSimMonth">Mês (1-12):</label>
+                            <input type="number" id="newSimMonth" min="1" max="12" step="1" value="7">
+                        </div>
+                        <div class="input-group" style="flex: 1; min-width: 100px;">
+                            <label for="newSimYear">Ano:</label>
+                            <input type="number" id="newSimYear" min="1900" max="2100" step="1" value="2024">
+                        </div>
+                        <div class="input-group" style="flex: 1; min-width: 100px;">
+                            <label for="newSimHour">Hora (0-23):</label>
+                            <input type="number" id="newSimHour" min="0" max="23" step="1" value="12">
+                        </div>
+                        <div class="input-group" style="flex: 1; min-width: 120px;">
+                            <label for="newSimTemp">Temperatura Externa (°C):</label>
+                            <input type="number" id="newSimTemp" step="0.1" value="32.0">
+                        </div>
+                        <div class="input-group" style="flex: 1; min-width: 120px;">
+                            <label for="newSimHumidity">Umidade Absoluta (kg_vapor/kg_ar_seco):</label>
+                            <input type="number" id="newSimHumidity" step="0.001" value="0.015">
+                        </div>
+                        <button class="btn btn-success" style="width: auto; margin-top: 0; padding: 10px 15px;" onclick="addSimulationPoint()">➕ Adicionar Ponto</button>
+                    </div>
+                    <button class="btn btn-warning" onclick="runAdvancedSimulation()">🌡️ Executar Simulação Detalhada</button>
+                </div>
+                <div class="card" style="grid-column: span 1 / span 2;">
+                    <h3>📊 Resultados da Simulação (Carga Térmica Total)</h3>
+                    <div id="simulationResults" class="results" style="display:block;">
+                        <p>Execute a simulação para ver os resultados detalhados aqui.</p>
+                        <!-- O gráfico foi removido daqui -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO HISTÓRICO -->
+        <div id="historico" class="section">
+            <h2>💾 Histórico de Análises</h2>
+             <div class="card">
+                <h3>Histórico Local</h3>
+                <p>Salve e carregue análises diretamente do seu computador. Ideal para uso offline.</p>
+                <div class="grid">
+                    <button class="btn btn-success" onclick="saveAnalysisLocally()">💾 Salvar Análise Localmente</button>
+                    <button class="btn" onclick="document.getElementById('localFileLoader').click()">📂 Carregar Análise Local</button>
+                    <input type="file" id="localFileLoader" style="display: none;" accept=".hvac" onchange="loadAnalysisLocally(event)">
+                </div>
+            </div>
+            <div class="card" id="cloudHistoryCard">
+                <h3>Histórico na Nuvem (Online)</h3>
+                <div id="analysesHistoryList">
+                    <p style="text-align:center;">Nenhuma análise salva ainda.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal Personalizado -->
+<div id="customModal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p id="modalMessage"></p>
+        <div class="modal-footer">
+            <!-- Os botões serão gerados dinamicamente por showInfoModal ou showConfirmationModal -->
+        </div>
+    </div>
+</div>
+
+<!-- Rodapé com os créditos -->
+<footer class="footer">
+    <p>Desenvolvido por: Msc. Eng. Mecânico Leon Morais<br>
+    TODOS OS DIREITOS SÃO RESERVADOS</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, query, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // DADOS GLOBAIS DO PROJETO
+    // Declarar projectData no escopo global (window) desde o início
+    window.projectData = {}; 
+
+    // Variável para armazenar a função resolve da Promise do modal de confirmação
+    let resolveModalPromise; 
+
+    // Firebase related variables
+    let app, db, auth, userId;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'default-hvac-app';
+    let isFirebaseEnabled = false;
+
+    // Internal load equipment data
+    const internalLoadEquipment = {
+        'desktop': { name: 'Desktop/PC', power: 150, heatFactor: 0.3 }, 'laptop': { name: 'Laptop/Notebook', power: 65, heatFactor: 0.3 }, 'monitor_led': { name: 'Monitor LED 24"', power: 35, heatFactor: 0.9 }, 'impressora_laser': { name: 'Impressora Laser', power: 600, heatFactor: 0.5 }, 'copiadora': { name: 'Copiadora/Multifuncional', power: 1500, heatFactor: 0.6 }, 'projetor': { name: 'Projetor', power: 300, heatFactor: 0.8 }, 'servidor': { name: 'Servidor', power: 500, heatFactor: 0.9 }, 'microondas': { name: 'Micro-ondas', power: 1200, heatFactor: 0.8 }, 'geladeira': { name: 'Geladeira', power: 150, heatFactor: 1.0 }, 'cafeteira': { name: 'Cafeteira', power: 800, heatFactor: 0.9 }, 'luminaria_led': { name: 'Luminária LED', power: 40, heatFactor: 0.9 }
+    };
+    
+    // System library data (Aprimorado)
+    const systemLibrary = {
+        'vrf': {
+            'Daikin': [
+                { model: 'RXYQ8TAYL', capacity: 22400, power: 5.6, efficiency: 4.0, costIndex: 1.2, type: 'Outdoor' }, // 8 HP
+                { model: 'RXYQ12TAYL', capacity: 33500, power: 8.4, efficiency: 4.0, costIndex: 1.5, type: 'Outdoor' }, // 12 HP
+                { model: 'RXYQ16TAYL', capacity: 44700, power: 11.2, efficiency: 4.0, costIndex: 1.8, type: 'Outdoor' }, // 16 HP
+                { model: 'RXYQ20TAYL', capacity: 56000, power: 14.0, efficiency: 4.0, costIndex: 2.0, type: 'Outdoor' }, // 20 HP
+                { model: 'RXYQ24TAYL', capacity: 67200, power: 16.8, efficiency: 4.0, costIndex: 2.2, type: 'Outdoor' }, // 24 HP
+                { model: 'RXYQ28TAYL', capacity: 78400, power: 19.6, efficiency: 4.0, costIndex: 2.4, type: 'Outdoor' }, // 28 HP
+                { model: 'RXYQ30TAYL', capacity: 84000, power: 21.0, efficiency: 4.0, costIndex: 2.5, type: 'Outdoor' }, // 30 HP
+                { model: 'FXMQ12P', capacity: 3500, type: 'Indoor-Duct' },
+                { model: 'FXMQ18P', capacity: 5300, type: 'Indoor-Duct' },
+                { model: 'FXMQ25P', capacity: 7100, type: 'Indoor-Duct' },
+                { model: 'FXFQ25P', capacity: 7100, type: 'Indoor-Cassete' },
+                { model: 'FXFQ32P', capacity: 9000, type: 'Indoor-Cassete' },
+                { model: 'FXFQ40P', capacity: 11200, type: 'Indoor-Cassete' },
+                { model: 'FXAQ15P', capacity: 4200, type: 'Indoor-HiWall' },
+                { model: 'FXAQ20P', capacity: 5600, type: 'Indoor-HiWall' },
+                { model: 'FXAQ25P', capacity: 7100, type: 'Indoor-HiWall' },
+            ],
+            'LG': [
+                { model: 'ARUN080LTE4', capacity: 22400, power: 5.5, efficiency: 4.07, costIndex: 1.15, type: 'Outdoor' },
+                { model: 'ARUN100LTE4', capacity: 28000, power: 6.9, efficiency: 4.06, costIndex: 1.35, type: 'Outdoor' },
+                { model: 'ARUN120LTE4', capacity: 33500, power: 8.3, efficiency: 4.04, costIndex: 1.6, type: 'Outdoor' },
+                { model: 'ARUN140LTE4', capacity: 39200, power: 9.7, efficiency: 4.04, costIndex: 1.8, type: 'Outdoor' },
+                { model: 'ARUN160LTE4', capacity: 44700, power: 11.0, efficiency: 4.04, costIndex: 2.0, type: 'Outdoor' },
+                { model: 'ARUN180LTE4', capacity: 50400, power: 12.4, efficiency: 4.04, costIndex: 2.2, type: 'Outdoor' },
+                { model: 'ARUN200LTE4', capacity: 56000, power: 13.8, efficiency: 4.04, costIndex: 2.4, type: 'Outdoor' },
+                { model: 'ARNU09GBHA2', capacity: 2600, type: 'Indoor-HiWall' },
+                { model: 'ARNU12GBHA2', capacity: 3500, type: 'Indoor-HiWall' },
+                { model: 'ARNU18GSGA2', capacity: 5300, type: 'Indoor-Cassete' },
+                { model: 'ARNU24GSGA2', capacity: 7000, type: 'Indoor-Cassete' },
+                { model: 'ARNU36GSGA2', capacity: 10500, type: 'Indoor-Cassete' },
+                { model: 'ARNU24GTNA2', capacity: 7000, type: 'Indoor-PisoTeto' },
+                { model: 'ARNU36GTNA2', capacity: 10500, type: 'Indoor-PisoTeto' },
+                { model: 'ARNU48GTNA2', capacity: 14000, type: 'Indoor-PisoTeto' },
+            ]
+        },
+        'chiller': {
+            'Carrier': [
+                { model: '30XW-090', capacity: 316000, power: 85, efficiency: 3.71, costIndex: 2.5, type: 'Chiller' }, // ~90 TR
+                { model: '30XW-120', capacity: 422000, power: 115, efficiency: 3.67, costIndex: 3.0, type: 'Chiller' }, // ~120 TR
+                { model: '30XW-150', capacity: 527000, power: 145, efficiency: 3.63, costIndex: 3.5, type: 'Chiller' }, // ~150 TR
+                { model: '30XW-180', capacity: 633000, power: 175, efficiency: 3.62, costIndex: 4.0, type: 'Chiller' }, // ~180 TR
+                { model: '30XW-200', capacity: 703000, power: 195, efficiency: 3.60, costIndex: 4.5, type: 'Chiller' }, // ~200 TR
+                { model: '30XW-250', capacity: 879000, power: 240, efficiency: 3.65, costIndex: 5.0, type: 'Chiller' }, // ~250 TR
+                { model: '42DWC009', capacity: 2600, type: 'Fancoil' },
+                { model: '42DWC012', capacity: 3500, type: 'Fancoil' },
+                { model: '42DWC018', capacity: 5300, type: 'Fancoil' },
+                { model: '42DWC024', capacity: 7000, type: 'Fancoil' },
+                { model: '42DWC030', capacity: 8800, type: 'Fancoil' },
+            ],
+            'Trane': [
+                { model: 'RTAF100', capacity: 351000, power: 92, efficiency: 3.81, costIndex: 2.6, type: 'Chiller' }, // ~100 TR
+                { model: 'RTAF150', capacity: 527000, power: 140, efficiency: 3.76, costIndex: 3.5, type: 'Chiller' }, // ~150 TR
+                { model: 'RTAF200', capacity: 703000, power: 185, efficiency: 3.80, costIndex: 4.2, type: 'Chiller' }, // ~200 TR
+                { model: 'RTAF250', capacity: 879000, power: 230, efficiency: 3.82, costIndex: 5.0, type: 'Chiller' }, // ~250 TR
+                { model: 'RTAF300', capacity: 1055000, power: 280, efficiency: 3.77, costIndex: 5.8, type: 'Chiller' }, // ~300 TR
+                { model: 'HFCA03', capacity: 3500, type: 'Fancoil' },
+                { model: 'HFCA05', capacity: 5300, type: 'Fancoil' },
+                { model: 'HFCA07', capacity: 7000, type: 'Fancoil' },
+                { model: 'HFCA10', capacity: 10500, type: 'Fancoil' },
+            ]
+        },
+        'split': {
+            'Generic': [
+                { model: 'Hi-Wall 9k', capacity: 2600, power: 0.8, efficiency: 3.25, costIndex: 0.2, type: 'Split-HiWall' },
+                { model: 'Hi-Wall 12k', capacity: 3500, power: 1.1, efficiency: 3.18, costIndex: 0.25, type: 'Split-HiWall' },
+                { model: 'Hi-Wall 18k', capacity: 5300, power: 1.7, efficiency: 3.1, costIndex: 0.35, type: 'Split-HiWall' },
+                { model: 'Hi-Wall 24k', capacity: 7000, power: 2.2, efficiency: 3.05, costIndex: 0.45, type: 'Split-HiWall' },
+                { model: 'Hi-Wall 30k', capacity: 8800, power: 2.8, efficiency: 3.0, costIndex: 0.55, type: 'Split-HiWall' },
+                { model: 'Hi-Wall 36k', capacity: 10500, power: 3.5, efficiency: 2.9, costIndex: 0.65, type: 'Split-HiWall' },
+                { model: 'Cassete 18k', capacity: 5300, power: 1.8, efficiency: 2.9, costIndex: 0.5, type: 'Split-Cassete' },
+                { model: 'Cassete 24k', capacity: 7000, power: 2.3, efficiency: 3.0, costIndex: 0.6, type: 'Split-Cassete' },
+                { model: 'Cassete 36k', capacity: 10500, power: 3.5, efficiency: 2.95, costIndex: 0.8, type: 'Split-Cassete' },
+                { model: 'Cassete 48k', capacity: 14000, power: 4.7, efficiency: 2.9, costIndex: 1.0, type: 'Split-Cassete' },
+                { model: 'Cassete 60k', capacity: 17500, power: 5.9, efficiency: 2.85, costIndex: 1.2, type: 'Split-Cassete' },
+                { model: 'Piso-Teto 36k', capacity: 10500, power: 3.3, efficiency: 3.18, costIndex: 0.8, type: 'Split-PisoTeto' },
+                { model: 'Piso-Teto 48k', capacity: 14000, power: 4.5, efficiency: 3.1, costIndex: 1.0, type: 'Split-PisoTeto' },
+                { model: 'Piso-Teto 60k', capacity: 17500, power: 5.8, efficiency: 3.0, costIndex: 1.2, type: 'Split-PisoTeto' },
+                { model: 'Piso-Teto 80k', capacity: 23500, power: 7.8, efficiency: 3.0, costIndex: 1.5, type: 'Split-PisoTeto' },
+                { model: 'Piso-Teto 96k', capacity: 28000, power: 9.3, efficiency: 3.0, costIndex: 1.8, type: 'Split-PisoTeto' },
+            ]
+        }
+    };
+
+    // Climate data for different regions
+    const climateData = {
+        'Norte': { tempExtVerao: 35, umidadeExtVerao: 0.025 }, 'Nordeste': { tempExtVerao: 38, umidadeExtVerao: 0.022 }, 'Centro-Oeste': { tempExtVerao: 36, umidadeExtVerao: 0.018 }, 'Sudeste': { tempExtVerao: 32, umidadeExtVerao: 0.015 }, 'Sul': { tempExtVerao: 30, umidadeExtVerao: 0.012 }
+    };
+
+    // Wall material properties
+    const wallMaterials = {
+        'concreto': { name: 'Concreto Armado', U: 2.5 }, 'tijolo': { name: 'Alvenaria de Tijolo', U: 1.8 }, 'drywall': { name: 'Drywall', U: 0.5 }, 'bloco': { name: 'Bloco de Concreto', U: 2.0 }, 'madeira': { name: 'Madeira', U: 0.3 }, 'steel': { name: 'Steel Frame', U: 0.7 }
+    };
+    
+    // Ventilation parameters based on room type (NBR 16401-3)
+    const ventilationParameters = {
+        'escritorio_diretoria': { name: 'Escritório de diretoria', Fa: 0.4, Fp: 9.5 }, 'escritorio_baixa_densidade': { name: 'Escritório com baixa densidade', Fa: 0.4, Fp: 9.5 }, 'escritorio_media_densidade': { name: 'Escritório com média densidade', Fa: 0.4, Fp: 9.5 }, 'escritorio_alta_densidade': { name: 'Escritório com alta densidade', Fa: 0.4, Fp: 9.5 }, 'sala_reuniao': { name: 'Sala de reunião', Fa: 0.4, Fp: 8.6 }, 'cpd': { name: 'CPD (exceto impressoras)', Fa: 0.4, Fp: 18.9 }, 'sala_impressoras': { name: 'Sala de impressoras e copiadoras', Fa: 0, Fp: 0 }, 'sala_digitacao': { name: 'Sala de digitação', Fa: 0.4, Fp: 9.5 }, 'call_center': { name: 'Call center', Fa: 0.8, Fp: 9.5 }, 'lojas': { name: 'Lojas', Fa: 0.8, Fp: 14.6 }, 'salao_beleza': { name: 'Salão de beleza/barbearia', Fa: 0.8, Fp: 21.5 }, 'biblioteca': { name: 'Biblioteca', Fa: 0.8, Fp: 14.6 }, 'museu_galeria': { name: 'Museu, galeria de arte', Fa: 0.4, Fp: 12.0 }, 'teatro_auditorio_plateia': { name: 'Teatro, cinema, auditório - plateia', Fa: 0.4, Fp: 8.6 }, 'academia_aerobica': { name: 'Academia - aeróbica', Fa: 0.4, Fp: 43.0 },
+        'default': { name: 'Padrão (Genérico)', Fa: 0.3, Fp: 7.0 }
+    };
+    
+    // Air distribution effectiveness (Ez) parameters
+    const distributionEffectiveness = {
+        'forro_frio': { name: 'Insuflação de ar frio pelo forro', Ez: 1.0 }, 'forro_quente_ret_piso': { name: 'Insuflação de ar quente pelo forro e retorno pelo piso', Ez: 1.0 }, 'forro_quente_deltaT_maior8': { name: 'Insuflação de ar quente pelo forro, ΔT > 8°C', Ez: 0.8 }, 'forro_quente_deltaT_menor8': { name: 'Insuflação de ar quente pelo forro, ΔT < 8°C', Ez: 0.8 }, 'piso_quente_ret_piso': { name: 'Insuflação de ar quente pelo piso e retorno pelo piso', Ez: 1.0 }, 'piso_quente_ret_forro': { name: 'Insuflação de ar quente pelo piso e retorno pelo forro', Ez: 0.7 }, 'estratificado_piso_1': { name: 'Estratificado: Insuflação pelo piso (v >= 0.25m/s)', Ez: 1.05 }, 'estratificado_piso_2': { name: 'Estratificado: Insuflação pelo piso (v < 0.25m/s)', Ez: 1.2 }
+    };
+
+    // NBR 16401-3 Tabela 2 - Vazões Mínimas de Exaustão (L/s)
+    window.exhaustRates = {
+        'banheiros_residenciais': {
+            name: 'Banheiros Residenciais',
+            Ls_unidade: [15, 25], // Faixa L/s por banheiro, (mínimo, máximo)
+            notes: ['1', '2', '3']
+        },
+        'banheiros_publicos': {
+            name: 'Banheiros Públicos (Por Bacia Sanitária)',
+            Ls_unidade: 20, // L/s por bacia sanitária
+            notes: ['4', '5']
+        },
+        'chuveiro': {
+            name: 'Chuveiro (por chuveiro)',
+            Ls_unidade: 25, // L/s por chuveiro
+            notes: ['5']
+        },
+        'cozinha_residencial': {
+            name: 'Cozinha Residencial',
+            Ls_m2: 5, // L/s por m² de área de piso
+            notes: ['6', '7']
+        },
+        'cozinha_comercial': {
+            name: 'Cozinha Comercial',
+            Ls_m2: 10, // L/s por m² de área de piso
+            notes: ['6', '7']
+        },
+        'copa_pequena': {
+            name: 'Copa Pequena (até 10m²)',
+            Ls_m2: 2, // L/s por m² de área de piso
+            notes: ['6']
+        },
+        'vestiarios': {
+            name: 'Vestiários (por pessoa)',
+            Ls_unidade: 10, // L/s por pessoa no pico
+            notes: ['8']
+        },
+        'lavanderia_residenciaL': {
+            name: 'Lavanderia Residencial',
+            Ls_m2: 3, // L/s por m² de área de piso
+            notes: ['9']
+        },
+        'lavanderia_comercial': {
+            name: 'Lavanderia Comercial',
+            Ls_m2: 8, // L/s por m² de área de piso
+            notes: ['9']
+        },
+        'despensa': {
+            name: 'Despensa',
+            Ls_m2: 1, // L/s por m² de área de piso
+            notes: []
+        },
+        'deposito': {
+            name: 'Depósito / Almoxarifado',
+            Ls_m2: 1, // L/s por m² de área de piso
+            notes: []
+        },
+        'cela_com_banheiro': { // ADICIONADO: Cela com banheiro na exaustão
+            name: 'Cela com banheiro',
+            Ls_m2: 5, // L/s por m² de área de piso
+            notes: [] // Sem notas específicas na tabela fornecida
+        },
+        'default_exaustao': {
+            name: 'Outros Ambientes (exaustão genérica)',
+            Ls_m2: 0.5, // L/s por m² de área de piso (valor de exemplo)
+            notes: ['10']
+        }
+    };
+
+    // Detalhes das notas da Tabela 2
+    window.exhaustNotesDetails = {
+        '1': 'Para uso doméstico individual.',
+        '2': 'Vazão mínima de 15 L/s para um banheiro típico.',
+        '3': 'Vazão máxima de 25 L/s para banheiros com maior uso ou chuveiro.',
+        '4': 'Vazão por bacia sanitária. Para mictórios, considerar metade da vazão da bacia.',
+        '5': 'A vazão deve ser garantida por exaustão mecânica contínua ou intermitente, quando o ambiente estiver em uso.',
+        '6': 'Vazão por área de piso. Recomenda-se aumentar a vazão em cozinhas com equipamentos de cocção de grande porte.',
+        '7': 'Para cozinhas comerciais, a exaustão deve ser dimensionada considerando as coifas e equipamentos, além da ventilação geral.',
+        '8': 'A vazão por pessoa deve ser aplicada ao número de pessoas no pico de ocupação do vestiário.',
+        '9': 'Para lavanderias, a vazão deve ser suficiente para remover umidade e odores. Pode ser necessário considerar cargas de secadoras.',
+        '10': 'Para ambientes não especificados, a vazão de exaustão deve ser determinada por um profissional qualificado, considerando as cargas internas e contaminantes.'
+    };
+
+    function resetProjectData() {
+        window.projectData = {
+            project: {
+                name: 'Projeto HVAC', type: 'escritorio', region: 'Sudeste', wallMaterial: 'tijolo',
+                totalFloors: 1, standardHeight: 2.8, totalArea: 1000,
+                isVAV: false, diversityFactor: 1.0, areaPerFloor: 1000,
+                localAirDensity: 1.2 // Valor padrão para a densidade do ar
+            },
+            system: {
+                type: 'vrf' // Default system type
+            },
+            floors: [], rooms: [],
+            calculations: { byRoom: {}, byFloor: {}, global: {} },
+            filtration: { outdoorPM25: 75, desiredPM25: 25, internalGenerationPM25: 50, results: null },
+            simulation: { customPoints: [], results: null }, // Adicionado customPoints para simulação
+            // Adicionar a estrutura para salvar as opções de dutos e grelhas
+            ductsAndGrilles: {
+                ductTypeSecondary: 'flexible',
+                grilleFaceVelocity: 2.5,
+                flexibleDuctNominalDiameter: null, // Novo campo para diâmetro nominal do flexível
+                fanOutletVelocity: 12.0, // Valor padrão para a velocidade de saída do ventilador
+                secondaryDucts: [] // Array para armazenar os ramais secundários personalizados
+            }
+        };
+    }
+
+    // Função para exibir um modal de informação simples (com botão OK)
+    window.showInfoModal = function(title, message) { // Made global
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalMessage').innerText = message;
+        
+        const modalFooter = document.querySelector('#customModal .modal-footer');
+        modalFooter.innerHTML = `<button onclick="closeModal()">OK</button>`; // Restaura o botão OK
+        
+        document.getElementById('customModal').style.display = 'flex';
+    }
+
+    // Função para exibir um modal de confirmação (com botões Sim/Não)
+    window.showConfirmationModal = function(title, message) { // Made global
+        return new Promise((resolve) => {
+            resolveModalPromise = resolve; // Armazena a função resolve da Promise
+
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            
+            const modalFooter = document.querySelector('#customModal .modal-footer');
+            modalFooter.innerHTML = `
+                <button id="modalConfirmBtn" class="btn btn-danger" style="margin-right: 10px;">Sim</button>
+                <button id="modalCancelBtn" class="btn">Não</button>
+            `;
+            
+            document.getElementById('modalConfirmBtn').onclick = () => {
+                document.getElementById('customModal').style.display = 'none';
+                resolve(true); // Resolve a Promise com true (confirmado)
+                resolveModalPromise = null; // Limpa a referência
+            };
+            document.getElementById('modalCancelBtn').onclick = () => {
+                document.getElementById('customModal').style.display = 'none';
+                resolve(false); // Resolve a Promise com false (cancelado)
+                resolveModalPromise = null; // Limpa a referência
+            };
+
+            document.getElementById('customModal').style.display = 'flex';
+        });
+    }
+
+    // Função para fechar o modal (chamada pelo botão OK ou pelos botões Sim/Não)
+    window.closeModal = function() { // Made global
+        document.getElementById('customModal').style.display = 'none';
+        // Se houver uma Promise pendente de confirmação e o modal for fechado sem escolha explícita, resolve como false
+        if (resolveModalPromise) {
+            resolveModalPromise(false); 
+            resolveModalPromise = null;
+        }
+    }
+
+    // Função para validar entradas numéricas com limites
+    window.validateNumericInput = function(elementId, min, max, errorMessage, projectDataKey) {
+        const inputElement = document.getElementById(elementId);
+        const value = parseFloat(inputElement.value);
+        if (isNaN(value) || value < min || value > max) {
+            showInfoModal('Erro de Validação', `${errorMessage} O valor deve estar entre ${min} e ${max}.`);
+            // Reverte para o último valor válido ou um padrão
+            if (projectDataKey === 'grilleFaceVelocity') {
+                inputElement.value = window.projectData.ductsAndGrilles.grilleFaceVelocity;
+            } else if (projectDataKey === 'fanOutletVelocity') {
+                inputElement.value = window.projectData.ductsAndGrilles.fanOutletVelocity;
+            }
+            return false;
+        }
+        // Atualiza o projectData se a validação for bem-sucedida
+        if (projectDataKey === 'grilleFaceVelocity') {
+            window.projectData.ductsAndGrilles.grilleFaceVelocity = value;
+        } else if (projectDataKey === 'fanOutletVelocity') {
+            window.projectData.ductsAndGrilles.fanOutletVelocity = value;
+        }
+        return true;
+    };
+
+    // Função para exibir uma seção específica e ativar sua aba
+    window.showSection = function(sectionName) { // Made global
+        document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+        // Adicionar a classe 'active' ao novo tab clicado
+        const clickedTab = document.querySelector(`.tabs button[onclick*="showSection('${sectionName}')"]`);
+        if (clickedTab) {
+            clickedTab.classList.add('active');
+        }
+        document.getElementById(sectionName).classList.add('active');
+        if (sectionName === 'historico') loadAnalysesHistory();
+    }
+
+    // Função para exibir resultados de cálculo com base no nível (sala, pavimento, global)
+    window.showCalculationLevel = function(level) { // Made global
+        document.querySelectorAll('.mini-tab').forEach(tab => tab.classList.remove('active'));
+        const clickedTab = document.querySelector(`button[onclick*="showCalculationLevel('${level}')"]`);
+        if (clickedTab) clickedTab.classList.add("active");
+        displayCalculationsByLevel(level);
+    }
+
+    // Função para atualizar dados do projeto
+    window.updateProjectData = function(key, value) { // Made global
+        if (window.projectData.project) {
+            window.projectData.project[key] = value;
+            if (key === 'totalFloors' || key === 'totalArea') {
+                window.projectData.project.areaPerFloor = (window.projectData.project.totalArea || 0) / (window.projectData.project.totalFloors || 1);
+            }
+        }
+    }
+    
+    // Função para atualizar dados de filtragem
+    window.updateFiltrationData = function(key, value) { // Made global
+        if(window.projectData.filtration) {
+            window.projectData.filtration[key] = parseFloat(value) || 0;
+        }
+    }
+
+    // Função para atualizar tipo de sistema
+    window.updateSystemType = function(type) { // Made global
+        window.projectData.system.type = type;
+    }
+
+    // Função para gerar estrutura de pavimentos
+    window.generateFloors = function() { // Made global
+        window.projectData.floors = Array.from({ length: window.projectData.project.totalFloors || 1 }, (_, i) => ({ 
+            id: `floor_${i + 1}`, 
+            number: i + 1, 
+            name: `${i + 1}º Pavimento`, 
+            area: window.projectData.project.areaPerFloor, 
+            height: window.projectData.project.standardHeight, 
+            rooms: [] 
+        }));
+        
+        renderFloorsInterface();
+        renderSecondaryDuctsConfig(); // Chamada adicionada aqui para atualizar a lista de salas
+        showInfoModal('✅ ESTRUTURA GERADA!', `🏗️ Projeto: ${window.projectData.project.name}\n🏢 ${window.projectData.project.totalFloors} pavimentos criados\n\n📋 Agora configure as salas na aba "🏢 Pavimentos"`);
+    }
+
+    // Função para renderizar a interface de pavimentos e salas
+    window.renderFloorsInterface = function() { // Made global
+        const container = document.getElementById('floorsContainer');
+        container.innerHTML = ''; 
+
+        if (!window.projectData.floors || window.projectData.floors.length === 0) {
+            container.innerHTML = `<div class="card" style="text-align:center;padding:40px"><h3>🏗️ Configure o projeto primeiro</h3><p>Vá para a aba "🏗️ Projeto" e clique em "Gerar Estrutura de Pavimentos"</p></div>`;
+            window.projectData.rooms = [];
+            return;
+        }
+
+        window.projectData.floors.forEach(floor => {
+            const roomsHtml = (floor.rooms || []).map(room => `
+                <div class="room-card" id="room_card_${room.id}">
+                    <span class="level-indicator">Sala</span>
+                    <h4>${room.name} (${(room.area || 0).toFixed(1)} m²)</h4>
+                    <div class="input-group"><label>Nome:</label><input type="text" value="${room.name}" onchange="updateRoomData('${room.id}', 'name', this.value)"></div>
+                    <div class="input-group"><label>Tipo de Ambiente (NBR 16401-3):</label><select onchange="updateRoomData('${room.id}', 'roomType', this.value)">${Object.keys(ventilationParameters).map(key => `<option value="${key}" ${room.roomType === key ? 'selected' : ''}>${ventilationParameters[key].name}</option>`).join('')}</select></div>
+                    <div class="input-group"><label>Configuração da Distribuição de Ar (Ez):</label><select onchange="updateRoomData('${room.id}', 'distributionType', this.value)">${Object.keys(distributionEffectiveness).map(key => `<option value="${key}" ${room.distributionType === key ? 'selected' : ''}>${distributionEffectiveness[key].name}</option>`).join('')}</select></div>
+                    <div class="input-group"><label>Área (m²):</label><input type="number" step="0.1" value="${room.area}" onchange="updateRoomData('${room.id}', 'area', parseFloat(this.value) || 0)"></div>
+                    <div class="input-group"><label>Pé-direito (m):</label><input type="number" step="0.1" value="${room.height}" onchange="updateRoomData('${room.id}', 'height', parseFloat(this.value) || 0)"></div>
+                    <div class="input-group"><label>Pessoas:</label><input type="number" min="0" value="${room.occupants}" onchange="updateRoomData('${room.id}', 'occupants', parseInt(this.value) || 0)"></div>
+                    <div class="input-group"><label>Iluminação (W/m²):</label><input type="number" step="0.1" value="${(room.lightingPower || 0).toFixed(2)}" onchange="updateRoomData('${room.id}', 'lightingPower', parseFloat(this.value) || 0)"></div>
+                    <div class="input-group"><label>Área de Vidro (m²):</label><input type="number" step="0.1" value="${room.glassArea || 0}" onchange="updateRoomData('${room.id}', 'glassArea', parseFloat(this.value) || 0)" min="0"></div>
+                    <div class="input-group"><label>Orientação Solar:</label><select onchange="updateRoomData('${room.id}', 'solarOrientation', this.value)">${['Norte', 'Sul', 'Leste', 'Oeste', 'Nordeste', 'Sudeste', 'Noroeste', 'Sudoeste', 'Nenhuma'].map(o => `<option value="${o}" ${room.solarOrientation === o ? 'selected' : ''}>${o}</option>`).join('')}</select></div>
+                    <div class="input-group"><label>Fator Solar Vidro (FS):</label><input type="number" step="0.01" min="0" max="1" value="${room.solarFactor || 0.8}" onchange="updateRoomData('${room.id}', 'solarFactor', parseFloat(this.value) || 0)"></div>
+                    <div class="input-group"><label>Parede Externa (m):</label><input type="number" step="0.1" value="${room.externalWallLength || 0}" onchange="updateRoomData('${room.id}', 'externalWallLength', parseFloat(this.value) || 0)"></div>
+                    <div class="input-group"><label>Adicionar Equipamentos:</label><div style="display: flex; gap: 10px; align-items:center;"><select id="equip_select_${room.id}" style="flex-grow: 1;"><option value="">Selecione</option>${Object.keys(internalLoadEquipment).map(key => `<option value="${key}">${internalLoadEquipment[key].name}</option>`).join('')}</select><input type="number" id="equip_qty_${room.id}" value="1" min="1" style="width: 80px; text-align:center;"><button class="btn-success" style="padding: 8px 12px; font-size: 16px; margin-top: 0; width: auto;" onclick="addEquipmentToRoom('${room.id}')">➕</button></div></div>
+                    <div class="input-group"><label>Equipamentos na Sala:</label><div class="equipment-list" id="equipment_list_${room.id}">${(room.equipment || []).length === 0 ? '<p style="text-align:center; color:#6c757d; font-size:14px; padding:10px;">Nenhum equipamento.</p>' : ''}${(room.equipment || []).map(eq => `<div class="equipment-item"><span>${internalLoadEquipment[eq.type].name}</span><div style="display: flex; align-items: center; gap: 10px;"><input type="number" value="${eq.quantity}" min="1" style="width: 70px; text-align: center; padding: 5px;" onchange="updateEquipmentQuantity('${room.id}', '${eq.type}', this.value)"><button class="remove-btn" onclick="removeEquipmentFromRoom('${room.id}', '${eq.type}')">Remover</button></div></div>`).join('')}</div></div>
+                    <button class="btn btn-danger" onclick="removeRoom('${floor.id}', '${room.id}')">Remover Sala</button>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="card floor-card" id="${floor.id}"><span class="level-indicator">Pavimento ${floor.number}</span><h3>${floor.name} (${(floor.area || 0).toFixed(1)} m²)</h3><div class="input-group"><label>Nome:</label><input type="text" value="${floor.name}" onchange="updateFloorData('${floor.id}', 'name', this.value)"></div><div class="input-group"><label>Área (m²):</label><input type="number" step="0.1" value="${floor.area}" onchange="updateFloorData('${floor.id}', 'area', parseFloat(this.value) || 0)"></div><div class="input-group"><label>Pé-direito (m):</label><input type="number" step="0.1" value="${floor.height}" onchange="updateFloorData('${floor.id}', 'height', parseFloat(this.value) || 0)"></div><button class="btn" onclick="addRoomToFloor('${floor.id}')">➕ Adicionar Sala</button><div id="rooms_container_${floor.id}" style="margin-top: 20px;">${roomsHtml}</div></div>`;
+        });
+        window.projectData.rooms = window.projectData.floors.flatMap(floor => floor.rooms || []);
+    }
+
+    // Função para atualizar dados do pavimento
+    window.updateFloorData = function(floorId, key, value) { // Made global
+        const floor = window.projectData.floors.find(f => f.id === floorId);
+        if (floor) { floor[key] = value; renderFloorsInterface(); }
+    }
+
+    // Função para adicionar uma sala a um pavimento
+    window.addRoomToFloor = function(floorId) { // Made global
+        const floor = window.projectData.floors.find(f => f.id === floorId);
+        if (floor) {
+            const roomCount = floor.rooms.length;
+            floor.rooms.push({ id: `room_${floor.id}_${Date.now()}`, name: `Sala ${roomCount + 1}`, area: 20, height: floor.height, occupants: 4, lightingPower: 10, equipment: [], roomType: 'escritorio_media_densidade', distributionType: 'forro_frio', glassArea: 5, solarOrientation: 'Norte', solarFactor: 0.8, externalWallLength: 5 });
+            renderFloorsInterface();
+            renderSecondaryDuctsConfig(); // Atualiza a configuração do duto secundário quando as salas mudam
+        }
+    }
+
+    // Função para atualizar dados da sala
+    window.updateRoomData = function(roomId, key, value) { // Made global
+        const room = window.projectData.rooms.find(r => r.id === roomId);
+        if (room) room[key] = value;
+    }
+
+    // Função para remover uma sala de um pavimento
+    window.removeRoom = function(floorId, roomId) { // Made global
+        const floor = window.projectData.floors.find(f => f.id === floorId);
+        if (floor) { floor.rooms = floor.rooms.filter(r => r.id !== roomId); renderFloorsInterface(); renderSecondaryDuctsConfig(); }
+    }
+
+    // Função para adicionar equipamento a uma sala
+    window.addEquipmentToRoom = function(roomId) { // Made global
+        const equipSelect = document.getElementById(`equip_select_${roomId}`);
+        const equipQtyInput = document.getElementById(`equip_qty_${roomId}`);
+        const equipmentType = equipSelect.value;
+        const quantity = parseInt(equipQtyInput.value);
+        if (!equipmentType || !internalLoadEquipment[equipmentType] || isNaN(quantity) || quantity < 1) return;
+        const room = window.projectData.rooms.find(r => r.id === roomId);
+        if (room) {
+            if(!room.equipment) room.equipment = [];
+            const existingEq = room.equipment.find(eq => eq.type === equipmentType);
+            if (existingEq) { existingEq.quantity += quantity; } 
+            else { room.equipment.push({ type: equipmentType, quantity: quantity }); }
+            renderFloorsInterface();
+        }
+    }
+
+    // Função para atualizar a quantidade de equipamento em uma sala
+    window.updateEquipmentQuantity = function(roomId, equipmentType, newQuantityStr) { // Made global
+        const newQuantity = parseInt(newQuantityStr);
+        const room = window.projectData.rooms.find(r => r.id === roomId);
+        if (room && !isNaN(newQuantity) && newQuantity >= 1) {
+            const eqToUpdate = room.equipment.find(eq => eq.type === equipmentType);
+            if (eqToUpdate) eqToUpdate.quantity = newQuantity;
+        } else { renderFloorsInterface(); }
+    }
+
+    // Função para remover equipamento de uma sala
+    window.removeEquipmentFromRoom = function(roomId, equipmentType) { // Made global
+        const room = window.projectData.rooms.find(r => r.id !== equipmentType);
+        if (room) { room.equipment = room.equipment.filter(eq => eq.type !== equipmentType); renderFloorsInterface(); }
+    }
+
+    // Função para calcular a carga térmica da sala
+    window.calculateRoomLoad = function(room, climate, wallMaterialProps, infiltrationAirFlow_m3_per_s, overrideExtTemp, overrideExtHumRatio) { // Made global
+        const W_TO_BTU_PER_HR = 3.41214;
+        // Usar a densidade do ar local dos dados do projeto
+        const AIR_DENSITY = window.projectData.project.localAirDensity || 1.2; 
+        const AIR_SPECIFIC_HEAT = 1005; // J/(kg·K) - calor específico do ar a pressão constante
+        const LATENT_HEAT_VAPORIZATION = 2501000; // J/kg - calor latente de vaporização da água
+        
+        const HEAT_PER_PERSON_SENSIBLE = 75; // W/pessoa
+        const HEAT_PER_PERSON_LATENT = 50; // W/pessoa
+        
+        let totalSensibleLoad = 0;
+        let totalLatentLoad = 0;
+        
+        const externalAirTemp = overrideExtTemp ?? climate.tempExtVerao;
+        const externalHumidityRatio = overrideExtHumRatio ?? climate.umidadeExtVerao;
+
+        // Carga de pessoas
+        totalSensibleLoad += (room.occupants || 0) * HEAT_PER_PERSON_SENSIBLE;
+        totalLatentLoad += (room.occupants || 0) * HEAT_PER_PERSON_LATENT;
+
+        // Carga de iluminação
+        totalSensibleLoad += (room.area || 0) * (room.lightingPower || 0);
+
+        // Carga de equipamentos
+        totalSensibleLoad += (room.equipment || []).reduce((acc, eq) => acc + (internalLoadEquipment[eq.type].power * eq.quantity * internalLoadEquipment[eq.type].heatFactor), 0);
+        
+        // Carga de infiltração (sensível e latente)
+        // Assumindo temperatura interna de 24°C e umidade de 0.01 kg_vapor/kg_ar_seco para o delta
+        const infiltrationSensibleLoad = infiltrationAirFlow_m3_per_s * AIR_DENSITY * AIR_SPECIFIC_HEAT * (externalAirTemp - 24);
+        const infiltrationLatentLoad = infiltrationAirFlow_m3_per_s * AIR_DENSITY * LATENT_HEAT_VAPORIZATION * (externalHumidityRatio - 0.01);
+        totalSensibleLoad += Math.max(0, infiltrationSensibleLoad); // Apenas carga positiva
+        totalLatentLoad += Math.max(0, infiltrationLatentLoad); // Apenas carga positiva
+
+        // Carga por condução através das paredes externas
+        const conductionLoad = wallMaterialProps.U * ((room.externalWallLength || 0) * (room.height || 0)) * (externalAirTemp - 24);
+        totalSensibleLoad += Math.max(0, conductionLoad); // Apenas carga positiva
+
+        // Carga solar através dos vidros
+        let solarIntensity = {'Norte': 100, 'Sul': 50, 'Leste': 250, 'Oeste': 250, 'Nordeste': 180, 'Sudeste': 180, 'Noroeste': 180, 'Sudoeste': 180, 'Nenhuma': 0}[room.solarOrientation] || 0;
+        const solarGainLoad = (room.glassArea || 0) * (room.solarFactor || 0) * solarIntensity;
+        totalSensibleLoad += solarGainLoad;
+
+        const totalLoad = totalSensibleLoad + totalLatentLoad;
+        return { totalLoad, totalLoadBTU: totalLoad * W_TO_BTU_PER_HR, sensibleLoad: totalSensibleLoad, latentLoad: totalLatentLoad };
+    }
+    
+    // Função para calcular a ventilação de uma sala
+    window.calculateVentilationForRoom = function(room) { // Made global
+        const ventParams = ventilationParameters[room.roomType] || ventilationParameters['default'];
+        const distParams = distributionEffectiveness[room.distributionType] || { Ez: 1.0 }; 
+        
+        // Aplicar o fator de diversidade (D) no cálculo de Qef1, conforme NBR 16401-3, Seção 5.3.1, Equação (1)
+        const diversityFactor = window.projectData.project.diversityFactor || 1.0;
+        const Qef1 = (room.occupants || 0) * ventParams.Fp * diversityFactor; 
+        
+        const Qef2 = (room.area || 0) * ventParams.Fa;
+        const Qef = Math.max(Qef1, Qef2);
+        const Qz = Qef / distParams.Ez;
+        const Qz_min = Qz * 1.5; // Conforme exemplo da tabela D.3 na NBR 16401-3
+        
+        return { Qef, Qz, Ez: distParams.Ez, Fa: ventParams.Fa, Fp: ventParams.Fp, Qz_min };
+    }
+
+    // Função para calcular todos os níveis (salas, pavimentos, global)
+    window.calculateAllLevels = async function() { // Made global
+        if (!window.projectData.rooms || window.projectData.rooms.length === 0) {
+            showInfoModal('❌ ERRO!', 'Adicione e configure as salas na aba "🏢 Pavimentos" antes de calcular.');
+            return;
+        }
+
+        const calculations = { byRoom: {}, byFloor: {}, global: { totalLoad: 0, sensibleLoad: 0, latentLoad: 0, totalLoadBTU: 0, totalQz: 0, finalQs: 0, Ev: 1, D: 1 }};
+        const currentWallMaterial = wallMaterials[window.projectData.project.wallMaterial];
+        const currentClimate = climateData[window.projectData.project.region];
+        const localAirDensity = window.projectData.project.localAirDensity || 1.2;
+        const standardAirDensity = 1.2; // kg/m³ (conforme NOTA 1 da Tabela 1 da NBR 16401-3)
+
+
+        let totalSystemOccupants = 0;
+
+        window.projectData.floors.forEach(floor => {
+            const floorCalcs = { totalLoad: 0, sensibleLoad: 0, latentLoad: 0, totalLoadBTU: 0, totalQz: 0, rooms: {} };
+            calculations.byFloor[floor.id] = floorCalcs;
+
+            (floor.rooms || []).forEach(room => {
+                const ventilation = calculateVentilationForRoom(room); // Retorna Qz em L/s (antes da correção de densidade)
+                const infiltrationFlow = ventilation.Qz / 1000; // L/s para m³/s
+                const thermalLoad = calculateRoomLoad(room, currentClimate, currentWallMaterial, infiltrationFlow);
+
+                // Aplicar correção de densidade ao Qz da sala
+                const correctedQz = ventilation.Qz * (standardAirDensity / localAirDensity);
+                const correctedQz_min = ventilation.Qz_min * (standardAirDensity / localAirDensity);
+
+                calculations.byRoom[room.id] = { 
+                    ...thermalLoad, 
+                    ...ventilation, // Inclui Qef, Qz, Ez, Fa, Fp, Qz_min originais
+                    correctedQz: correctedQz, // Qz corrigido por densidade (L/s)
+                    correctedQzRate: correctedQz * 3.6, // Qz corrigido por densidade (m³/h)
+                    correctedQzMinRate: correctedQz_min * 3.6 // Qz_min corrigido por densidade (m³/h)
+                };
+                
+                floorCalcs.rooms[room.id] = calculations.byRoom[room.id];
+                
+                ['totalLoad', 'sensibleLoad', 'latentLoad', 'totalLoadBTU'].forEach(key => {
+                    floorCalcs[key] += thermalLoad[key];
+                    calculations.global[key] += thermalLoad[key];
+                });
+                // Somar o Qz *corrigido* para os totais de pavimento e global
+                floorCalcs.totalQz += correctedQz; 
+                totalSystemOccupants += (room.occupants || 0);
+            });
+        });
+
+        // O totalQz global agora é a soma dos Qz corrigidos por densidade
+        calculations.global.totalQz = Object.values(calculations.byRoom).reduce((acc, room) => acc + room.correctedQz, 0);
+
+        if (window.projectData.project.isVAV) {
+            const peakSystemOccupants = totalSystemOccupants * window.projectData.project.diversityFactor;
+            calculations.global.D = totalSystemOccupants > 0 ? peakSystemOccupants / totalSystemOccupants : 0;
+            calculations.global.Ev = calculations.global.D < 0.6 ? 0.88 * calculations.global.D + 0.22 : 0.75;
+            // finalQs agora é a vazão total já corrigida por densidade
+            calculations.global.finalQs = calculations.global.totalQz / calculations.global.Ev;
+        } else {
+            calculations.global.D = 1.0;
+            calculations.global.Ev = 1.0;
+            calculations.global.finalQs = calculations.global.totalQz; // finalQs já está corrigida
+        }
+        
+        window.projectData.calculations = calculations;
+        displayCalculationsByLevel('sala');
+        showInfoModal('✅ CÁLCULOS CONCLUÍDOS!', 'Cálculos de carga térmica e ventilação foram executados! Agora você pode comparar sistemas ou gerar relatórios.');
+        await saveAnalysisToFirestore(window.projectData);
+    }
+
+    // Função para exibir resultados de cálculo com base no nível
+    window.displayCalculationsByLevel = function(level) { // Made global
+        const container = document.getElementById('calculationContent');
+        const calcs = window.projectData.calculations;
+
+        if (!calcs || Object.keys(calcs.byRoom).length === 0) {
+            container.innerHTML = `<div class="card" style="text-align:center;padding:40px"><h3>🧮 Nenhum cálculo disponível!</h3><p>Configure pavimentos e salas e clique em "⚡ Executar Cálculos Completos".</p><button class="btn btn-warning" onclick="calculateAllLevels()">⚡ Executar Cálculos Completos</button></div>`;
+            return;
+        }
+
+        let html = '';
+
+        if (level === 'sala') {
+            html += '<h3>Resultados por Sala</h3>';
+            window.projectData.floors.forEach(floor => {
+                html += `<h4>🏢 ${floor.name}</h4>`;
+                (floor.rooms || []).forEach(room => {
+                    const roomCalc = calcs.byRoom[room.id];
+                    if (roomCalc) {
+                        html += `
+                            <div class="calculation-tree card">
+                                <h5>📋 ${room.name}</h5>
+                                <div class="tree-item"><span>Carga Térmica Total:</span><span>${roomCalc.totalLoad.toFixed(2)} W (${(roomCalc.totalLoadBTU / 1000).toFixed(2)} kBtu/h)</span></div>
+                                <div class="tree-item"><span>Carga Sensível:</span><span>${roomCalc.sensibleLoad.toFixed(2)} W</span></div>
+                                <div class="tree-item"><span>Carga Latente:</span><span>${roomCalc.latentLoad.toFixed(2)} W</span></div>
+                                <div class="tree-item"><span>Vazão de Ventilação (Qz corrigida):</span><span>${roomCalc.correctedQz.toFixed(2)} L/s (${roomCalc.correctedQzRate.toFixed(2)} m³/h)</span></div>
+                                <div class="tree-item"><span>Vazão Mínima (Qz_min corrigida):</span><span>${roomCalc.correctedQzMinRate.toFixed(2)} m³/h</span></div>
+                            </div>
+                        `;
+                    }
+                });
+            });
+        } else if (level === 'pavimento') {
+            html += '<h3>Resultados por Pavimento</h3>';
+            window.projectData.floors.forEach(floor => {
+                const floorCalc = calcs.byFloor[floor.id];
+                if (floorCalc) {
+                    html += `
+                        <div class="summary-card">
+                            <h4>🏢 ${floor.name}</h4>
+                            <div class="tree-item"><span>Carga Térmica Total:</span><span>${floorCalc.totalLoad.toFixed(2)} W (${(floorCalc.totalLoadBTU / 1000).toFixed(2)} kBtu/h)</span></div>
+                            <div class="tree-item"><span>Carga Sensível:</span><span>${floorCalc.sensibleLoad.toFixed(2)} W</span></div>
+                            <div class="tree-item"><span>Carga Latente:</span><span>${floorCalc.latentLoad.toFixed(2)} W</span></div>
+                            <div class="tree-item"><span>Vazão de Ventilação Total (Qz corrigida):</span><span>${floorCalc.totalQz.toFixed(2)} L/s (${(floorCalc.totalQz * 3.6).toFixed(2)} m³/h)</span></div>
+                        </div>
+                    `;
+                }
+            });
+        } else if (level === 'global') {
+            const globalCalc = calcs.global;
+            if (globalCalc) {
+                html += `
+                    <h3>Resultados Globais do Projeto</h3>
+                    <div class="summary-card">
+                        <div class="tree-item"><span>Carga Térmica Total Global:</span><span>${globalCalc.totalLoad.toFixed(2)} W (${(globalCalc.totalLoadBTU / 1000).toFixed(2)} kBtu/h)</span></div>
+                        <div class="tree-item"><span>Carga Sensível Global:</span><span>${globalCalc.sensibleLoad.toFixed(2)} W</span></div>
+                        <div class="tree-item"><span>Carga Latente Global:</span><span>${globalCalc.latentLoad.toFixed(2)} W</span></div>
+                        <div class="tree-item"><span>Vazão de Ventilação Total (Qz corrigida):</span><span>${globalCalc.totalQz.toFixed(2)} L/s (${(globalCalc.totalQz * 3.6).toFixed(2)} m³/h)</span></div>
+                        <div class="tree-item"><span>Fator de Diversidade (D):</span><span>${globalCalc.D.toFixed(2)}</span></div>
+                        <div class="tree-item"><span>Eficácia de Ventilação (Ev):</span><span>${globalCalc.Ev.toFixed(2)}</span></div>
+                        <div class="tree-item"><span>Vazão de Ar de Insuflação (Qs final):</span><span>${globalCalc.finalQs.toFixed(2)} L/s (${(globalCalc.finalQs * 3.6).toFixed(2)} m³/h)</span></div>
+                    </div>
+                `;
+            }
+        }
+        container.innerHTML = html;
+    }
+
+    // Função para executar a comparação de sistemas
+    window.runSystemComparison = function() { // Made global
+        const container = document.getElementById('systemComparisonContent');
+        const globalLoadBTU = window.projectData.calculations.global.totalLoadBTU;
+        const selectedSystemType = window.projectData.system.type;
+
+        if (!globalLoadBTU || globalLoadBTU === 0) {
+            container.innerHTML = `<p>Execute os cálculos na aba 'Cálculos' primeiro para determinar a carga térmica.</p>`;
+            return;
+        }
+
+        const systems = systemLibrary[selectedSystemType];
+        if (!systems) {
+            container.innerHTML = `<p>Nenhum sistema encontrado para o tipo "${selectedSystemType}".</p>`;
+            return;
+        }
+
+        let bestSystem = null;
+        let bestEfficiency = 0;
+
+        let html = `<h3>Sugestões de Equipamentos - Tipo: ${selectedSystemType.toUpperCase()}</h3>`;
+        html += `<p>Carga Térmica Global Calculada: <strong>${(globalLoadBTU / 1000).toFixed(2)} kBtu/h</strong></p>`;
+        html += `<table><thead><tr><th>Fabricante</th><th>Modelo</th><th>Capacidade (Btu/h)</th><th>Potência (kW)</th><th>Eficiência (COP/EER)</th><th>Custo Estimado (Índice)</th><th>Tipo</th></tr></thead><tbody>`;
+
+        for (const manufacturer in systems) {
+            systems[manufacturer].forEach(equipment => {
+                // Considerar apenas unidades externas ou chillers principais para comparação inicial, ou unidades que correspondam à carga
+                if (equipment.type.includes('Outdoor') || equipment.type.includes('Chiller') || equipment.type.includes('Split')) {
+                    // Verificação simples se a capacidade é suficiente ou próxima
+                    if (equipment.capacity >= globalLoadBTU * 0.8 && equipment.capacity <= globalLoadBTU * 1.5) { // Entre 80% e 150% da carga
+                        html += `<tr><td>${manufacturer}</td><td>${equipment.model}</td><td>${equipment.capacity}</td><td>${equipment.power}</td><td>${equipment.efficiency}</td><td>${equipment.costIndex.toFixed(2)}</td><td>${equipment.type}</td></tr>`;
+
+                        if (equipment.efficiency > bestEfficiency) {
+                            bestEfficiency = equipment.efficiency;
+                            bestSystem = { manufacturer, equipment };
+                        }
+                    }
+                }
+            });
+        }
+        html += `</tbody></table>`;
+
+        if (bestSystem) {
+            html += `<p style="margin-top: 20px;"><strong>Sugestão de Melhor Eficiência:</strong> ${bestSystem.manufacturer} - ${bestSystem.equipment.model} (Eficiência: ${bestSystem.equipment.efficiency})</p>`;
+        } else {
+            html += `<p style="margin-top: 20px;">Nenhuma sugestão de equipamento encontrada que atenda à carga térmica calculada. Tente ajustar os parâmetros do projeto ou considere um sistema maior.</p>`;
+        }
+
+        container.innerHTML = html;
+        container.style.display = 'block';
+        window.projectData.system.comparisonResults = html; // Armazenar resultados
+    }
+
+    // Função para calcular a classe de filtragem
+    window.calculateFilterClass = function() { // Made global
+        if (!window.projectData.calculations.global || !window.projectData.calculations.global.finalQs) {
+            showInfoModal("Atenção!", "Execute os cálculos na aba '🧮 Cálculos' primeiro para determinar a vazão de ar do sistema.");
+            return;
+        }
+    
+        const { outdoorPM25, desiredPM25 } = window.projectData.filtration;
+        
+        const results = {
+            message: `Para atingir a meta de ${desiredPM25}μg/m³, com uma concentração externa de ${outdoorPM25}μg/m³, as seguintes combinações de filtros são recomendadas:`,
+            options: []
+        };
+        
+        // Lógica simplificada para recomendação de filtro com base no PM2.5 desejado
+        if (desiredPM25 <= 15) { // Qualidade do ar interno muito alta
+            results.options.push({ exterior: "F9 (Eficiência PM2.5 ≈ >85%)", insuflacao: "F7 (Eficiência PM2.5 ≈ 45-65%)" });
+        } else if (desiredPM25 <= 25) { // Boa qualidade do ar interno
+            results.options.push({ exterior: "F7 (Eficiência PM2.5 ≈ 45-65%)", insuflacao: "M5 (Eficiência PM2.5 ≈ 20-35%)" });
+            results.options.push({ exterior: "F8 (Eficiência PM2.5 ≈ 65-85%)", insuflacao: "G4 (Eficiência PM2.5 ≈ 5-20%)" });
+        } else { // Filtragem básica
+             results.options.push({ exterior: "M5 (Eficiência PM2.5 ≈ 20-35%)", insuflacao: "G4 (Eficiência PM2.5 ≈ 5-20%)" });
+        }
+        
+        window.projectData.filtration.results = results;
+        displayFilterResults();
+    }
+    
+    // Função para exibir resultados de filtro
+    window.displayFilterResults = function() { // Made global
+        const container = document.getElementById('filterResults');
+        const results = window.projectData.filtration.results;
+        if (!results) {
+            container.innerHTML = '<p>Calcule para ver os resultados.</p>';
+            return;
+        }
+        let html = `<p>${results.message}</p><ul>`;
+        results.options.forEach(opt => {
+            html += `<li><strong>Filtro Ar Externo:</strong> ${opt.exterior} + <strong>Filtro Insuflação:</strong> ${opt.insuflacao}</li>`;
+        });
+        html += '</ul><p style="font-size:0.8em; margin-top:15px; color:#6c757d;">Esta é uma recomendação baseada em cenários comuns da NBR 16401-3 (Anexo E). A combinação exata pode variar com as especificações do projeto.</p>';
+        container.innerHTML = html;
+        container.style.display = 'block';
+    }
+
+    // Função para gerar relatório de sala
+    window.generateRoomReport = function() { // Made global
+        const reportContentDiv = document.getElementById('reportContent');
+        const calcs = window.projectData.calculations;
+
+        if (!calcs || Object.keys(calcs.byRoom).length === 0) {
+            reportContentDiv.innerHTML = `<p style="text-align:center;">Nenhum cálculo disponível para gerar o relatório por sala.</p>`;
+            return;
+        }
+
+        let html = `<h3>Relatório Detalhado por Sala - Projeto: ${window.projectData.project.name}</h3>`;
+        html += `<p>Data de Geração: ${new Date().toLocaleString()}</p><hr>`;
+
+        window.projectData.floors.forEach(floor => {
+            html += `<h4>🏢 Pavimento: ${floor.name}</h4>`;
+            (floor.rooms || []).forEach(room => {
+                const roomCalc = calcs.byRoom[room.id];
+                if (roomCalc) {
+                    html += `
+                        <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 8px;">
+                            <h5>📋 Sala: ${room.name}</h5>
+                            <p><strong>Área:</strong> ${room.area} m² | <strong>Pé-direito:</strong> ${room.height} m | <strong>Pessoas:</strong> ${room.occupants}</p>
+                            <p><strong>Carga Térmica Total:</strong> ${roomCalc.totalLoad.toFixed(2)} W (${(roomCalc.totalLoadBTU / 1000).toFixed(2)} kBtu/h)</p>
+                            <p><strong>Carga Sensível:</strong> ${roomCalc.sensibleLoad.toFixed(2)} W</p>
+                            <p><strong>Carga Latente:</strong> ${roomCalc.latentLoad.toFixed(2)} W</p>
+                            <p><strong>Vazão de Ventilação (Qz corrigida):</strong> ${roomCalc.correctedQz.toFixed(2)} L/s (${roomCalc.correctedQzRate.toFixed(2)} m³/h)</p>
+                            <p><strong>Vazão Mínima (Qz_min corrigida):</strong> ${roomCalc.correctedQzMinRate.toFixed(2)} m³/h</p>
+                            <h6>Equipamentos:</h6>
+                            <ul>
+                                ${room.equipment.map(eq => `<li>${internalLoadEquipment[eq.type].name}: ${eq.quantity} un.</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+            });
+        });
+        reportContentDiv.innerHTML = html;
+        reportContentDiv.style.display = 'block';
+    }
+
+    // Função para gerar relatório de pavimento
+    window.generateFloorReport = function() { // Made global
+        const reportContentDiv = document.getElementById('reportContent');
+        const calcs = window.projectData.calculations;
+
+        if (!calcs || Object.keys(calcs.byFloor).length === 0) {
+            reportContentDiv.innerHTML = `<p style="text-align:center;">Nenhum cálculo disponível para gerar o relatório por pavimento.</p>`;
+            return;
+        }
+
+        let html = `<h3>Relatório Detalhado por Pavimento - Projeto: ${window.projectData.project.name}</h3>`;
+        html += `<p>Data de Geração: ${new Date().toLocaleString()}</p><hr>`;
+
+        window.projectData.floors.forEach(floor => {
+            const floorCalc = calcs.byFloor[floor.id];
+            if (floorCalc) {
+                html += `
+                    <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 8px;">
+                        <h4>🏢 ${floor.name}</h4>
+                        <p><strong>Área Total:</strong> ${floor.area} m² | <strong>Pé-direito:</strong> ${floor.height} m</p>
+                        <p><strong>Carga Térmica Total:</strong> ${floorCalc.totalLoad.toFixed(2)} W (${(floorCalc.totalLoadBTU / 1000).toFixed(2)} kBtu/h)</p>
+                        <p><strong>Carga Sensível:</strong> ${floorCalc.sensibleLoad.toFixed(2)} W</p>
+                        <p><strong>Carga Latente:</strong> ${floorCalc.latentLoad.toFixed(2)} W</p>
+                        <p><strong>Vazão de Ventilação Total (Qz corrigida):</strong> ${floorCalc.totalQz.toFixed(2)} L/s (${(floorCalc.totalQz * 3.6).toFixed(2)} m³/h)</li>
+                        <h6>Salas no Pavimento:</h6>
+                        <ul>
+                            ${(floor.rooms || []).map(room => `<li>${room.name} (${room.area} m²)</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+        });
+        reportContentDiv.innerHTML = html;
+        reportContentDiv.style.display = 'block';
+    }
+
+    // Função para gerar relatório global
+    window.generateGlobalReport = function() { // Made global
+        const reportContentDiv = document.getElementById('reportContent');
+        const globalCalc = window.projectData.calculations.global;
+
+        if (!globalCalc || globalCalc.totalLoad === 0) {
+            reportContentDiv.innerHTML = `<p style="text-align:center;">Nenhum cálculo global disponível para gerar o relatório.</p>`;
+            return;
+        }
+
+        let html = `<h3>Relatório Global do Projeto - ${window.projectData.project.name}</h3>`;
+        html += `<p>Data de Geração: ${new Date().toLocaleString()}</p><hr>`;
+        html += `
+            <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 8px;">
+                <p><strong>Área Total do Edifício:</strong> ${window.projectData.project.totalArea} m²</p>
+                <p><strong>Número de Pavimentos:</strong> ${window.projectData.project.totalFloors}</p>
+                <p><strong>Tipo de Edificação:</strong> ${window.projectData.project.type}</p>
+                <p><strong>Região:</strong> ${window.projectData.project.region}</p>
+                <p><strong>Carga Térmica Total Global:</strong> ${globalCalc.totalLoad.toFixed(2)} W (${(globalCalc.totalLoadBTU / 1000).toFixed(2)} kBtu/h)</p>
+                <p><strong>Carga Sensível Global:</strong> ${globalCalc.sensibleLoad.toFixed(2)} W</p>
+                <p><strong>Carga Latente Global:</strong> ${globalCalc.latentLoad.toFixed(2)} W</p>
+                <p><strong>Vazão de Ventilação Total (Qz corrigida):</strong> ${globalCalc.totalQz.toFixed(2)} L/s (${(globalCalc.totalQz * 3.6).toFixed(2)} m³/h)</p>
+                <p><strong>Fator de Diversidade (D):</strong> ${globalCalc.D.toFixed(2)}</p>
+                <p><strong>Eficácia de Ventilação (Ev):</strong> ${globalCalc.Ev.toFixed(2)}</p>
+                <p><strong>Vazão de Ar de Insuflação (Qs final):</strong> ${globalCalc.finalQs.toFixed(2)} L/s (${(globalCalc.finalQs * 3.6).toFixed(2)} m³/h)</p>
+            </div>
+        `;
+        reportContentDiv.innerHTML = html;
+        reportContentDiv.style.display = 'block';
+    }
+
+    // Função auxiliar para calcular dimensões de duto (circular e quadrado)
+    function calculateDuctDimensions(flowRate_m3_per_s, velocity_m_per_s) {
+        if (flowRate_m3_per_s <= 0 || velocity_m_per_s <= 0) {
+            return { area: 0, circularDiameter: 0, squareSide: 0 };
+        }
+        const area = flowRate_m3_per_s / velocity_m_per_s; // m²
+        const circularDiameter = Math.sqrt((4 * area) / Math.PI); // m
+        const squareSide = Math.sqrt(area); // m
+        return { area, circularDiameter, squareSide };
+    }
+
+    // Função para gerar relatório de dutos e grelhas
+    window.generateDuctReport = function() { // Made global
+        const reportContentDiv = document.getElementById('reportContent');
+        const calcs = window.projectData.calculations;
+        const ductsAndGrilles = window.projectData.ductsAndGrilles;
+
+        if (!calcs || Object.keys(calcs.byRoom).length === 0) {
+            reportContentDiv.innerHTML = `<p style="text-align:center;">Execute os cálculos na aba '🧮 Cálculos' primeiro para dimensionar os dutos e grelhas.</p>`;
+            return;
+        }
+
+        let html = `<h3>Relatório de Dimensionamento de Dutos e Grelhas - Projeto: ${window.projectData.project.name}</h3>`;
+        html += `<p>Data de Geração: ${new Date().toLocaleString()}</p><hr>`;
+        html += `<h4>Parâmetros de Dimensionamento:</h4>
+                  <ul>
+                    <li>Tipo de Duto Secundário Padrão: ${ductsAndGrilles.ductTypeSecondary === 'flexible' ? 'Flexível' : 'Rígido'}</li>
+                    <li>Velocidade Máxima na Face da Grelha: ${ductsAndGrilles.grilleFaceVelocity} m/s</li>
+                    <li>Diâmetro Nominal do Duto Flexível (Opcional): ${ductsAndGrilles.flexibleDuctNominalDiameter ? ductsAndGrilles.flexibleDuctNominalDiameter + ' mm' : 'Não definido (velocidade da grelha será usada)'}</li>
+                    <li>Velocidade de Saída do Ventilador: ${ductsAndGrilles.fanOutletVelocity} m/s</li>
+                  </ul>`;
+
+        // --- Dimensionamento do Duto Principal (Tronco) ---
+        const globalQs_m3_per_s = (calcs.global.finalQs || 0) / 1000; // L/s para m³/s
+        const fanOutletVelocity = ductsAndGrilles.fanOutletVelocity || 12.0; // m/s
+        const mainDuctDims = calculateDuctDimensions(globalQs_m3_per_s, fanOutletVelocity);
+
+        html += `<h4 style="margin-top: 20px;">Dimensionamento do Duto Principal (Tronco):</h4>`;
+        if (mainDuctDims.area > 0) {
+            html += `
+                <div style="border: 1px solid #eee; padding: 10px; margin-bottom: 10px; border-radius: 5px;">
+                    <p>Vazão Total do Sistema (Qs Final): <strong>${(globalQs_m3_per_s * 3600).toFixed(2)} m³/h</strong></p>
+                    <p>Velocidade de Saída do Ventilador: <strong>${fanOutletVelocity.toFixed(1)} m/s</strong></p>
+                    <ul>
+                        <li><strong>Duto Circular:</strong> Diâmetro Estimado: <strong>${(mainDuctDims.circularDiameter * 1000).toFixed(0)} mm</strong></li>
+                        <li><strong>Duto Quadrado/Retangular (Ex. Quadrado):</strong> Lado Estimado: <strong>${(mainDuctDims.squareSide * 1000).toFixed(0)} mm x ${(mainDuctDims.squareSide * 1000).toFixed(0)} mm</strong></li>
+                    </ul>
+                    <p style="font-size:0.8em; color:#6c757d;">*Sugestões baseadas em área equivalente. Dimensões reais podem variar com perdas de carga e otimização.</p>
+                </div>
+            `;
+        } else {
+            html += `<p>Não foi possível dimensionar o duto principal. Verifique se os cálculos foram executados e a vazão de ar é positiva.</p>`;
+        }
+
+
+        // --- Dimensionamento dos Ramais Secundários ---
+        const secondaryRigidDuctVelocity = 5.0; // m/s - velocidade comum para dutos secundários rígidos
+        html += `<h4 style="margin-top: 20px;">Dimensionamento de Ramais Secundários Personalizados (Rígidos):</h4>`;
+        if (ductsAndGrilles.secondaryDucts.length === 0) {
+            html += `<p>Nenhum ramal secundário personalizado configurado.</p>`;
+        } else {
+            ductsAndGrilles.secondaryDucts.forEach((duct, index) => {
+                const ductFlow_m3_per_s = (duct.totalFlowRate || 0) / 3600; // m³/h para m³/s
+                const secondaryDuctDims = calculateDuctDimensions(ductFlow_m3_per_s, secondaryRigidDuctVelocity);
+
+                html += `
+                    <div style="border: 1px solid #eee; padding: 10px; margin-bottom: 10px; border-radius: 5px;">
+                        <h5>Ramal Secundário ${index + 1}: ${duct.name || 'Sem Nome'}</h5>
+                        <p>Vazão Total do Ramal: <strong>${(duct.totalFlowRate || 0).toFixed(2)} m³/h</strong></p>
+                        <p>Velocidade Assumida para Duto Rígido: <strong>${secondaryRigidDuctVelocity.toFixed(1)} m/s</strong></p>
+                        <ul>
+                            <li><strong>Duto Circular:</strong> Diâmetro Estimado: <strong>${(secondaryDuctDims.circularDiameter * 1000).toFixed(0)} mm</strong></li>
+                            <li><strong>Duto Quadrado/Retangular (Ex. Quadrado):</strong> Lado Estimado: <strong>${(secondaryDuctDims.squareSide * 1000).toFixed(0)} mm x ${(secondaryDuctDims.squareSide * 1000).toFixed(0)} mm</strong></li>
+                        </ul>
+                        <p>Salas Atendidas:</p><ul>`;
+                duct.roomsServed.forEach(conn => {
+                    const room = window.projectData.rooms.find(r => r.id === conn.roomId);
+                    if (room) {
+                        html += `<li>${room.name} (Vazão: ${conn.flowRate.toFixed(2)} m³/h, Conexão: ${conn.connectionType === 'flexible' ? 'Flexível' : 'Rígida'})</li>`;
+                    }
+                });
+                html += `</ul></div>`;
+            });
+        }
+
+        // --- Dimensionamento de Dutos Flexíveis e Grelhas por Sala ---
+        const flexibleDuctDefaultVelocity = 4.0; // m/s - velocidade comum para dutos flexíveis
+        const flexibleDuctMinVelocity = 2.0; // m/s - NBR limit for flexible ducts
+        const flexibleDuctMaxVelocity = 6.5; // m/s - NBR limit for flexible ducts
+        let validationErrors = []; // Coleta de erros de validação para dutos flexíveis
+
+        html += `<h4 style="margin-top: 20px;">Dimensionamento Estimado de Dutos Flexíveis e Grelhas (por Sala):</h4>`;
+        html += `<table>
+                    <thead>
+                        <tr>
+                            <th>Sala</th>
+                            <th>Vazão de Insuflação (m³/h)</th>
+                            <th>Diâmetro Flexível (mm)</th>
+                            <th>Velocidade Flexível (m/s)</th>
+                            <th>Área da Grelha (m²)</th>
+                            <th>Velocidade Grelha (m/s)</th>
+                            <th>Dimensão Grelha (cm x cm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+        window.projectData.rooms.forEach(room => {
+            const roomCalc = calcs.byRoom[room.id];
+            if (roomCalc && roomCalc.correctedQzRate > 0) {
+                const roomFlow_m3_per_s = roomCalc.correctedQzRate / 3600; // m³/h para m³/s
+                
+                let flexibleDiameter_mm;
+                let flexibleVelocity_m_per_s;
+                let grilleFaceVelocity_calculated;
+
+                // Lógica para setar diâmetro ou velocidade da grelha
+                if (ductsAndGrilles.flexibleDuctNominalDiameter !== null) { // Se o diâmetro nominal for definido
+                    flexibleDiameter_mm = ductsAndGrilles.flexibleDuctNominalDiameter;
+                    const flexibleDuctArea_m2 = Math.PI * Math.pow((flexibleDiameter_mm / 1000) / 2, 2);
+                    flexibleVelocity_m_per_s = flexibleDuctArea_m2 > 0 ? roomFlow_m3_per_s / flexibleDuctArea_m2 : 0;
+                    
+                    // Validação da velocidade do duto flexível
+                    if (flexibleVelocity_m_per_s < flexibleDuctMinVelocity || flexibleVelocity_m_per_s > flexibleDuctMaxVelocity) {
+                        validationErrors.push(`O diâmetro nominal do duto flexível (${flexibleDiameter_mm} mm) resulta em uma velocidade de ${flexibleVelocity_m_per_s.toFixed(2)} m/s para a sala "${room.name}", que está fora dos limites da NBR (${flexibleDuctMinVelocity}-${flexibleDuctMaxVelocity} m/s).`);
+                    }
+
+                    grilleFaceVelocity_calculated = ductsAndGrilles.grilleFaceVelocity; // A velocidade da grelha é a definida pelo usuário
+                } else { // Se o diâmetro nominal NÃO for definido, usa a velocidade padrão do flexível
+                    flexibleVelocity_m_per_s = flexibleDuctDefaultVelocity;
+                    const flexibleDuctDims = calculateDuctDimensions(roomFlow_m3_per_s, flexibleVelocity_m_per_s);
+                    flexibleDiameter_mm = (flexibleDuctDims.circularDiameter * 1000).toFixed(0);
+                    grilleFaceVelocity_calculated = ductsAndGrilles.grilleFaceVelocity;
+                }
+
+                // Grelha
+                const grilleArea = roomFlow_m3_per_s / grilleFaceVelocity_calculated; // m²
+                const sideLength = Math.sqrt(grilleArea) * 100; // Converter para cm
+
+                html += `<tr>
+                            <td>${room.name}</td>
+                            <td>${roomCalc.correctedQzRate.toFixed(2)}</td>
+                            <td>${flexibleDiameter_mm}</td>
+                            <td>${flexibleVelocity_m_per_s.toFixed(2)}</td>
+                            <td>${grilleArea.toFixed(4)}</td>
+                            <td>${grilleFaceVelocity_calculated.toFixed(2)}</td>
+                            <td>${sideLength.toFixed(0)} x ${sideLength.toFixed(0)}</td>
+                         </tr>`;
+            }
+        });
+        html += `</tbody></table>`;
+
+        // Se houver erros de validação, exibe-os e impede a geração do relatório completo
+        if (validationErrors.length > 0) {
+            showInfoModal('Erro de Dimensionamento', `Não foi possível gerar o relatório de dutos devido aos seguintes problemas:\n\n${validationErrors.join('\n')}\n\nPor favor, ajuste os parâmetros.`);
+            reportContentDiv.innerHTML = `<p style="text-align:center;">Não foi possível gerar o relatório de dutos devido a erros de dimensionamento. Por favor, corrija os parâmetros.</p>`;
+            return; // Interrompe a execução da função
+        }
+
+        reportContentDiv.innerHTML = html;
+        reportContentDiv.style.display = 'block';
+    }
+
+    // Variável global para o gráfico
+    let simulationChartInstance = null;
+
+    // Função para adicionar um ponto de simulação personalizado
+    window.addSimulationPoint = function() {
+        const day = parseInt(document.getElementById('newSimDay').value);
+        const month = parseInt(document.getElementById('newSimMonth').value); // Novo campo
+        const year = parseInt(document.getElementById('newSimYear').value);   // Novo campo
+        const hour = parseInt(document.getElementById('newSimHour').value);
+        const temp = parseFloat(document.getElementById('newSimTemp').value);
+        const humidity = parseFloat(document.getElementById('newSimHumidity').value);
+        
+
+        if (isNaN(day) || day < 1 || day > 31 ||
+            isNaN(month) || month < 1 || month > 12 ||
+            isNaN(year) || year < 1900 || year > 2100 || // Limites razoáveis para ano
+            isNaN(hour) || hour < 0 || hour > 23 || isNaN(temp) || isNaN(humidity)) {
+            showInfoModal('Erro de Entrada', 'Por favor, insira valores válidos para Dia (1-31), Mês (1-12), Ano (1900-2100), Hora (0-23), Temperatura e Umidade.');
+            return;
+        }
+
+        const newPoint = { day, month, year, hour, temp, humidity }; // Inclui mês e ano
+        if (!window.projectData.simulation.customPoints) {
+            window.projectData.simulation.customPoints = [];
+        }
+        window.projectData.simulation.customPoints.push(newPoint);
+        renderSimulationPoints();
+    }
+
+    // Função para remover um ponto de simulação
+    window.removeSimulationPoint = function(index) {
+        if (window.projectData.simulation.customPoints && window.projectData.simulation.customPoints.length > index) {
+            window.projectData.simulation.customPoints.splice(index, 1);
+            renderSimulationPoints();
+        }
+    }
+
+    // Função para renderizar os pontos de simulação na UI
+    window.renderSimulationPoints = function() {
+        const container = document.getElementById('customSimulationPoints');
+        if (!window.projectData.simulation.customPoints || window.projectData.simulation.customPoints.length === 0) {
+            container.innerHTML = '<p style="text-align:center; color:#6c757d;">Nenhuma condição de simulação adicionada. Clique em "➕ Adicionar Ponto de Simulação".</p>';
+            return;
+        }
+
+        let html = '';
+        window.projectData.simulation.customPoints.forEach((point, index) => {
+            html += `
+                <div class="simulation-point-item">
+                    <span>Data: ${point.day}/${point.month}/${point.year}</span>
+                    <span>Hora: ${point.hour}:00</span>
+                    <span>Temp: ${point.temp}°C</span>
+                    <span>Umidade: ${point.humidity} kg_v/kg_ar_seco</span>
+                    <button class="btn btn-danger" style="width: auto; margin-top: 0; padding: 5px 10px;" onclick="removeSimulationPoint(${index})">Remover</button>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    // Função para executar a simulação avançada
+    window.runAdvancedSimulation = function() { // Made global
+        const container = document.getElementById('simulationResults');
+        
+        if (!window.projectData.rooms || window.projectData.rooms.length === 0) {
+            showInfoModal('Atenção!', 'Adicione e configure as salas na aba "🏢 Pavimentos" antes de executar a simulação.');
+            return;
+        }
+        if (!window.projectData.simulation.customPoints || window.projectData.simulation.customPoints.length === 0) {
+            showInfoModal('Atenção!', 'Adicione pelo menos um ponto de simulação personalizado.');
+            return;
+        }
+
+        const currentWallMaterial = wallMaterials[window.projectData.project.wallMaterial];
+        // Note: localAirDensity and standardAirDensity are handled within calculateRoomLoad and calculateAllLevels
+        // and are not directly used here for calculating thermal load, but for ventilation correction in calculateAllLevels.
+        // For simulation, we only care about the external conditions.
+
+        const simulationResults = { byRoom: {}, byFloor: {}, global: { totalLoad: 0, sensibleLoad: 0, latentLoad: 0, totalLoadBTU: 0 }, hourlyLoads: []};
+
+        // Ordena por ano, mês, dia e depois por hora para o gráfico
+        window.projectData.simulation.customPoints.sort((a, b) => {
+            if (a.year !== b.year) return a.year - b.year;
+            if (a.month !== b.month) return a.month - b.month;
+            if (a.day !== b.day) return a.day - b.day;
+            return a.hour - b.hour;
+        });
+
+        window.projectData.simulation.customPoints.forEach(simPoint => {
+            let totalLoadForPoint = 0; // Carga para este ponto específico (data e hora)
+            window.projectData.floors.forEach(floor => {
+                (floor.rooms || []).forEach(room => {
+                    // Usar o Qz calculado dos cálculos principais, pois é uma propriedade do sistema
+                    const roomQz = (window.projectData.calculations.byRoom[room.id]?.correctedQz || 0) / 1000; // L/s para m³/s
+                    
+                    const simulatedThermalLoad = calculateRoomLoad(
+                        room, 
+                        climateData[window.projectData.project.region], // Ainda usar a região para intensidade solar, etc.
+                        currentWallMaterial, 
+                        roomQz, 
+                        simPoint.temp, 
+                        simPoint.humidity
+                    );
+                    // Garante que totalLoadForPoint seja um número finito
+                    if (Number.isFinite(simulatedThermalLoad.totalLoad)) {
+                        totalLoadForPoint += simulatedThermalLoad.totalLoad;
+                    } else {
+                        console.warn(`Carga térmica simulada para a sala "${room.name}" no ponto ${simPoint.day}/${simPoint.month}/${simPoint.year}, Hora ${simPoint.hour} resultou em valor não finito. Adicionando 0.`);
+                    }
+                });
+            });
+            // Valida se o totalLoadForPoint é um número finito antes de adicionar ao array
+            if (Number.isFinite(totalLoadForPoint)) {
+                simulationResults.hourlyLoads.push({ ...simPoint, totalLoad: totalLoadForPoint }); // Inclui todos os dados do ponto
+            } else {
+                console.warn(`Carga térmica total para o ponto ${simPoint.day}/${simPoint.month}/${simPoint.year}, Hora ${simPoint.hour} resultou em valor não finito. Adicionando 0 para evitar erro.`);
+                simulationResults.hourlyLoads.push({ ...simPoint, totalLoad: 0 }); // Adiciona 0 para não quebrar
+            }
+        });
+
+        // Para os resultados globais, usar o pico de carga de todos os pontos simulados.
+        if (simulationResults.hourlyLoads.length > 0) {
+            const peakLoad = simulationResults.hourlyLoads.reduce((max, p) => p.totalLoad > max ? p.totalLoad : max, 0);
+            simulationResults.global.totalLoad = peakLoad;
+            simulationResults.global.totalLoadBTU = peakLoad * 3.41214;
+            simulationResults.global.sensibleLoad = 0; // Pode ser calculado de forma mais precisa se necessário
+            simulationResults.global.latentLoad = 0; // Pode ser calculado de forma mais precisa se necessário
+        }
+
+
+        window.projectData.simulation.results = simulationResults; // Armazenar o objeto de resultados
+        displaySimulationResults(window.projectData.simulation.results); // Passar o objeto de resultados real
+        showInfoModal('✅ SIMULAÇÃO CONCLUÍDA!', 'A simulação climática avançada foi executada com sucesso.');
+    }
+
+    // Função para exibir resultados da simulação
+    window.displaySimulationResults = function(results) { // Made global, agora espera o objeto de resultados direto
+        const container = document.getElementById('simulationResults');
+        // Verificar se o objeto de resultados é válido e tem dados
+        if (!results || Object.keys(results.hourlyLoads || {}).length === 0) { 
+            container.innerHTML = `<p>Execute a simulação para ver os resultados detalhados aqui.</p>`;
+            return;
+        }
+
+        let html = `<h3>Resultados da Simulação</h3>`;
+        html += `<p>Resultados baseados nas condições personalizadas inseridas.</p><hr>`;
+
+        // Mostrar o pico de carga global simulado
+        html += `<h4>Pico de Carga Térmica Total Simulada:</h4>
+                  <div class="summary-card">
+                      <div class="tree-item"><span>Carga Térmica Total Global (Pico):</span><span>${results.global.totalLoad.toFixed(2)} W (${(results.global.totalLoadBTU / 1000).toFixed(2)} kBtu/h)</span></div>
+                  </div>`;
+
+        html += `<h4>Cargas Térmicas por Ponto de Simulação:</h4>`;
+        if (results.hourlyLoads.length > 0) {
+            html += `<ul>`;
+            results.hourlyLoads.forEach(point => {
+                html += `<li><strong>Data: ${point.day}/${point.month}/${point.year}, Hora ${point.hour}:00:</strong> Temperatura: ${point.temp}°C, Umidade: ${point.humidity} kg_v/kg_ar_seco, Carga Total: ${point.totalLoad.toFixed(2)} W</li>`;
+            });
+            html += `</ul>`;
+        } else {
+            html += `<p>Nenhum dado de carga térmica para os pontos de simulação.</p>`;
+        }
+
+        container.innerHTML = html;
+        container.style.display = 'block';
+
+        // Destrói a instância anterior do gráfico se existir
+        if (simulationChartInstance) {
+            simulationChartInstance.destroy();
+            simulationChartInstance = null; // Garante que a variável seja limpa
+        }
+    }
+
+    // Função para adicionar um duto secundário
+    window.addSecondaryDuct = function() { // Made global
+        if (!window.projectData.floors || window.projectData.floors.length === 0) {
+            showInfoModal('Atenção!', 'Configure os pavimentos e salas na aba "🏢 Pavimentos" primeiro.');
+            return;
+        }
+
+        const newDuct = {
+            id: `secondary_duct_${Date.now()}`,
+            name: `Ramal Secundário ${window.projectData.ductsAndGrilles.secondaryDucts.length + 1}`,
+            totalFlowRate: 0, // Será calculado com base nas salas conectadas
+            roomsServed: [] // Array de { roomId, flowRate, connectionType }
+        };
+        window.projectData.ductsAndGrilles.secondaryDucts.push(newDuct);
+        renderSecondaryDuctsConfig();
+    }
+
+    // Função para renderizar a interface de configuração do duto secundário
+    window.renderSecondaryDuctsConfig = function() { // Made global
+        const container = document.getElementById('secondaryDuctsConfig');
+        if (!window.projectData.floors || window.projectData.floors.length === 0) {
+            container.innerHTML = '<p style="text-align:center; color:#6c757d;">Por favor, configure os pavimentos e salas na aba "🏢 Pavimentos" primeiro para poder adicionar ramais secundários.</p>';
+            return;
+        }
+
+        // Garante que as vazões totais sejam atualizadas ANTES de gerar o HTML que as exibe
+        updateSecondaryDuctTotalFlows();
+
+        if (window.projectData.ductsAndGrilles.secondaryDucts.length === 0) {
+            container.innerHTML = '<p style="text-align:center; color:#6c757d;">Nenhum sala conectada. Clique em "➕ Adicionar Ramal Secundário" para começar.</p>';
+            return;
+        }
+
+        let html = '';
+        window.projectData.ductsAndGrilles.secondaryDucts.forEach(duct => {
+            html += `
+                <div class="card secondary-duct-card" id="secondary_duct_card_${duct.id}">
+                    <button class="remove-btn" onclick="removeSecondaryDuct('${duct.id}')">✖</button>
+                    <h4>${duct.name}</h4>
+                    <div class="input-group">
+                        <label>Nome do Ramal:</label>
+                        <input type="text" value="${duct.name}" onchange="duct.name = this.value; renderSecondaryDuctsConfig();">
+                    </div>
+                    <div class="input-group">
+                        <label>Salas Atendidas por este Ramal:</label>
+                        <div id="rooms_for_duct_${duct.id}">
+                            ${duct.roomsServed.map(conn => {
+                                const room = window.projectData.rooms.find(r => r.id === conn.roomId);
+                                const roomName = room ? room.name : 'Sala Removida';
+                                return `
+                                    <div class="room-connection-item">
+                                        <span>${roomName} (Vazão: ${(conn.flowRate || 0).toFixed(2)} m³/h)</span>
+                                        <select onchange="updateSecondaryDuctRoomConnection('${duct.id}', '${conn.roomId}', 'connectionType', this.value)">
+                                            <option value="flexible" ${conn.connectionType === 'flexible' ? 'selected' : ''}>Conexão Flexível</option>
+                                            <option value="rigid" ${conn.connectionType === 'rigid' ? 'selected' : ''}>Conexão Rígida</option>
+                                        </select>
+                                        <button class="remove-btn" onclick="removeSecondaryDuctRoomConnection('${duct.id}', '${conn.roomId}')">Remover</button>
+                                    </div>
+                                `;
+                            }).join('')}
+                            ${duct.roomsServed.length === 0 ? '<p style="text-align:center; color:#6c757d; font-size:14px; padding:10px;">Nenhum sala conectada.</p>' : ''}
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items:center; margin-top: 10px;">
+                            <select id="add_room_to_duct_select_${duct.id}" style="flex-grow: 1;">
+                                <option value="">Adicionar Sala</option>
+                                ${window.projectData.rooms.map(room => {
+                                    // Exibir apenas salas que ainda não foram adicionadas a este duto
+                                    if (!duct.roomsServed.some(conn => conn.roomId === room.id)) {
+                                        return `<option value="${room.id}">${room.name} (Vazão: ${(window.projectData.calculations.byRoom[room.id]?.correctedQzRate || 0).toFixed(2)} m³/h)</option>`;
+                                    }
+                                    return '';
+                                }).join('')}
+                            </select>
+                            <button class="btn-success" style="padding: 8px 12px; font-size: 16px; margin-top: 0; width: auto;" onclick="addRoomToSecondaryDuct('${duct.id}')">➕</button>
+                        </div>
+                    </div>
+                    <p style="text-align: right; font-weight: bold;">Vazão Total do Ramal: ${duct.totalFlowRate.toFixed(2)} m³/h</p>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    // Função para adicionar uma sala a um duto secundário
+    window.addRoomToSecondaryDuct = function(ductId) { // Made global
+        const duct = window.projectData.ductsAndGrilles.secondaryDucts.find(d => d.id === ductId);
+        const selectElement = document.getElementById(`add_room_to_duct_select_${ductId}`);
+        const roomId = selectElement.value;
+
+        if (duct && roomId) {
+            const roomCalc = window.projectData.calculations.byRoom[roomId];
+            const flowRate = roomCalc ? roomCalc.correctedQzRate : 0; // m³/h
+            
+            // Verificar se a sala já foi adicionada
+            if (!duct.roomsServed.some(conn => conn.roomId === room.id)) {
+                duct.roomsServed.push({ roomId: roomId, flowRate: flowRate, connectionType: 'flexible' }); // Tipo de conexão padrão
+                renderSecondaryDuctsConfig();
+            }
+            selectElement.value = ""; // Redefinir seleção
+        }
+    }
+
+    // Função para atualizar detalhes de conexão de sala em um duto secundário
+    window.updateSecondaryDuctRoomConnection = function(ductId, roomId, key, value) { // Made global
+        const duct = window.projectData.ductsAndGrilles.secondaryDucts.find(d => d.id === ductId);
+        if (duct) {
+            const connection = duct.roomsServed.find(conn => conn.roomId === roomId);
+            if (connection) {
+                connection[key] = value;
+                // Não há necessidade de renderizar toda a configuração para esta pequena mudança, mas para simplificar, o fazemos.
+                // Em um aplicativo mais otimizado, apenas o item específico seria atualizado.
+                renderSecondaryDuctsConfig(); 
+            }
+        }
+    }
+
+    // Função para remover uma sala de um duto secundário
+    window.removeSecondaryDuctRoomConnection = function(ductId, roomId) { // Made global
+        const duct = window.projectData.ductsAndGrilles.secondaryDucts.find(d => d.id === ductId);
+        if (duct) {
+            duct.roomsServed = duct.roomsServed.filter(conn => conn.roomId !== roomId);
+            renderSecondaryDuctsConfig();
+        }
+    }
+
+    // Função para remover um duto secundário
+    window.removeSecondaryDuct = function(ductId) { // Made global
+        window.projectData.ductsAndGrilles.secondaryDucts = window.projectData.ductsAndGrilles.secondaryDucts.filter(d => d.id !== ductId);
+        renderSecondaryDuctsConfig();
+    }
+
+    // Função para atualizar as vazões totais dos dutos secundários
+    window.updateSecondaryDuctTotalFlows = function() { // Made global
+        window.projectData.ductsAndGrilles.secondaryDucts.forEach(duct => {
+            duct.totalFlowRate = duct.roomsServed.reduce((sum, conn) => sum + conn.flowRate, 0);
+        });
+    }
+
+    window.saveAnalysisToFirestore = async function(data) { // Made global
+        if (!isFirebaseEnabled || !db || !userId) {
+            showInfoModal('Modo Local', 'O salvamento na nuvem é um recurso online e não está disponível.');
+            return;
+        }
+        const analysisId = `${data.project.name.replace(/[\s/]/g, '_') || 'Analise'}_${Date.now()}`;
+        const analysisRef = doc(db, `artifacts/${appId}/public/data/hvac_analyses`, analysisId);
+        try {
+            await setDoc(analysisRef, { ...data, id: analysisId });
+            showInfoModal('✅ Análise Salva!', `A análise "${data.project.name}" foi salva na nuvem.`);
+            loadAnalysesHistory();
+        } catch (e) { 
+            console.error("Error saving to Firestore:", e);
+            showInfoModal('Erro de Salvamento', `Falha ao salvar a análise: ${e.message}`); 
+        }
+    }
+
+    window.loadAnalysesHistory = async function() { // Made global
+        const historyListDiv = document.getElementById('analysesHistoryList');
+        if (!isFirebaseEnabled) {
+            historyListDiv.innerHTML = '<div class="card" style="text-align:center;padding:40px"><h3>Recurso Indisponível</h3><p>O histórico na nuvem é um recurso online e não está disponível.</p></div>';
+            return;
+        }
+        historyListDiv.innerHTML = '<p style="text-align:center;">Carregando histórico...</p>';
+        if (!db || !userId) { 
+            historyListDiv.innerHTML = '<p style="text-align:center;">Aguardando autenticação para carregar histórico...</p>';
+            return; 
+        }
+        try {
+            const analysesCollectionRef = collection(db, `artifacts/${appId}/public/data/hvac_analyses`);
+            const querySnapshot = await getDocs(query(analysesCollectionRef));
+            if (querySnapshot.empty) { 
+                historyListDiv.innerHTML = '<div class="card" style="text-align:center;padding:40px"><h3>Nenhuma análise salva na nuvem.</h3></div>'; 
+                return;
+            }
+            let html = '';
+            querySnapshot.forEach(docSnap => {
+                const data = docSnap.data();
+                const date = data.id ? new Date(parseInt(data.id.split('_').pop())) : new Date();
+                html += `<div class="analysis-item"><div class="analysis-item-info"><h4>${data.project.name || 'Análise Sem Nome'}</h4><p>Salvo em: ${date.toLocaleString()}</p></div><div class="analysis-item-actions"><button class="load-btn" onclick="loadSpecificAnalysis('${docSnap.id}')">Carregar</button><button class="delete-btn" onclick="deleteAnalysisFromFirestore('${docSnap.id}')">Excluir</button></div></div>`;
+            });
+            historyListDiv.innerHTML = html;
+        } catch (e) { 
+            console.error("Error loading history: ", e);
+            historyListDiv.innerHTML = `<div class="card" style="text-align:center;padding:40px"><h3>Erro ao carregar histórico.</h3><p>${e.message}</p></div>`;
+        }
+    }
+
+    window.loadSpecificAnalysis = async function(analysisId) { // Made global
+        if (!db) return;
+        const analysisRef = doc(db, `artifacts/${appId}/public/data/hvac_analyses`, analysisId);
+        try {
+            const docSnap = await getDoc(analysisRef);
+            if (docSnap.exists()) {
+                const loadedData = docSnap.data();
+                updateUIFromLoadedData(loadedData);
+                showInfoModal('✅ Análise Carregada!', `A análise "${window.projectData.project.name}" foi carregada da nuvem!`); // Use window.projectData
+            }
+        } catch (e) { 
+            console.error("Error loading specific analysis:", e);
+            showInfoModal('Erro de Carregamento', `Falha: ${e.message}`); 
+        }
+    }
+    
+    window.saveAnalysisLocally = function() { // Made global
+        try {
+            const dataStr = JSON.stringify(window.projectData); // Use window.projectData
+            const dataBlob = new Blob([dataStr], {type: "application/json"});
+            const url = URL.createObjectURL(dataBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${window.projectData.project.name.replace(/[\s/]/g, '_') || 'analise'}.hvac`; // Use window.projectData
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showInfoModal('✅ Análise Salva!', 'O arquivo .hvac foi salvo no seu computador.');
+        }
+        catch (e) {
+            console.error("Error saving locally:", e);
+            showInfoModal('Erro ao Salvar', `Não foi possível salvar o arquivo: ${e.message}`);
+        }
+    }
+
+    window.loadAnalysisLocally = function(event) { // Made global
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                updateUIFromLoadedData(data);
+                showInfoModal('✅ Análise Carregada!', `A análise "${window.projectData.project.name}" foi carregada do arquivo local!`); // Use window.projectData
+            } catch (err) {
+                console.error("Error parsing local file:", err);
+                showInfoModal('Erro de Leitura', `O arquivo selecionado não é um arquivo de análise válido: ${err.message}`);
+            }
+        };
+        reader.readAsText(file);
+        event.target.value = ''; // Reset input to allow loading the same file again
+    }
+
+    window.updateUIFromLoadedData = function(data) { // Made global
+        resetProjectData(); // projectData is initialized with all default structures
+
+        // Merge top-level properties from loaded data into projectData
+        // This ensures that any new top-level properties in projectData (like ductsAndGrilles)
+        // that are NOT in the loaded 'data' will retain their default values.
+        // For existing properties, it will overwrite with the loaded data.
+        Object.assign(window.projectData.project, data.project); // Use window.projectData
+        Object.assign(window.projectData.system, data.system); // Use window.projectData
+        window.projectData.floors = data.floors; // Use window.projectData
+        window.projectData.rooms = data.rooms; // Use window.projectData
+        Object.assign(window.projectData.calculations, data.calculations); // Use window.projectData
+        Object.assign(window.projectData.filtration, data.filtration); // Use window.projectData
+        // Handle simulation results and customPoints separately to ensure structure
+        if (data.simulation) {
+            Object.assign(window.projectData.simulation, data.simulation);
+            if (!window.projectData.simulation.customPoints) {
+                window.projectData.simulation.customPoints = [];
+            }
+            // Ensure month and year are loaded for existing points if they weren't there before
+            window.projectData.simulation.customPoints.forEach(point => {
+                if (point.month === undefined) point.month = 1; // Default if not present
+                if (point.year === undefined) point.year = 2024; // Default if not present
+            });
+        } else {
+            window.projectData.simulation = { customPoints: [], results: null };
+        }
+
+
+        // Explicitly handle ductsAndGrilles to ensure it's always present and complete
+        // If data.ductsAndGrilles exists, merge it. Otherwise, projectData.ductsAndGrilles
+        // will retain its default from resetProjectData().
+        if (data.ductsAndGrilles) {
+            // Merge properties of ductsAndGrilles, ensuring sub-properties default if missing in old data
+            Object.assign(window.projectData.ductsAndGrilles, data.ductsAndGrilles); // Use window.projectData
+            if (!window.projectData.ductsAndGrilles.secondaryDucts) { // Use window.projectData
+                window.projectData.ductsAndGrilles.secondaryDucts = []; // Use window.projectData
+            } else {
+                // Ensure roomsServed has connectionType for old loaded data
+                window.projectData.ductsAndGrilles.secondaryDucts.forEach(duct => { // Use window.projectData
+                    if (duct.roomsServed) {
+                        duct.roomsServed.forEach(roomConnection => {
+                            if (roomConnection.connectionType === undefined) {
+                                roomConnection.connectionType = 'flexible'; // Default to flexible if not defined
+                            }
+                        });
+                    } else {
+                        duct.roomsServed = []; // Ensure it's an array if missing
+                    }
+                });
+            }
+            // Ensure other new properties also exist if the old file had ductsAndGrilles but not these specific new fields
+            if (window.projectData.ductsAndGrilles.ductTypeSecondary === undefined) window.projectData.ductsAndGrilles.ductTypeSecondary = 'flexible'; // Use window.projectData
+            if (window.projectData.ductsAndGrilles.grilleFaceVelocity === undefined) window.projectData.ductsAndGrilles.grilleFaceVelocity = 2.5; // Use window.projectData
+            if (window.projectData.ductsAndGrilles.fanOutletVelocity === undefined) window.projectData.ductsAndGrilles.fanOutletVelocity = 12.0; // Use window.projectData
+            if (window.projectData.ductsAndGrilles.flexibleDuctNominalDiameter === undefined) window.projectData.ductsAndGrilles.flexibleDuctNominalDiameter = null; // Novo campo
+        } else {
+            // If ductsAndGrilles was completely missing in the old file, ensure it's set to default
+            // This is handled by resetProjectData() at the beginning, so no extra action needed here.
+        }
+
+        // Atualiza os campos da UI com os dados carregados ou padrão
+        const elementsToUpdate = {
+            projectName: window.projectData.project.name, // Use window.projectData
+            buildingType: window.projectData.project.type, // Use window.projectData
+            region: window.projectData.project.region, // Use window.projectData
+            wallMaterial: window.projectData.project.wallMaterial, // Use window.projectData
+            localAirDensity: window.projectData.project.localAirDensity, // Use window.projectData
+            totalFloors: window.projectData.project.totalFloors, // Use window.projectData
+            standardHeight: window.projectData.project.standardHeight, // Use window.projectData
+            totalArea: window.projectData.project.totalArea, // Use window.projectData
+            isVAV: window.projectData.project.isVAV, // Use window.projectData
+            diversityFactor: window.projectData.project.diversityFactor, // Use window.projectData
+            systemType: window.projectData.system.type, // Use window.projectData
+            outdoorPM25: window.projectData.filtration.outdoorPM25, // Use window.projectData
+            desiredPM25: window.projectData.filtration.desiredPM25, // Use window.projectData
+            internalGenerationPM25: window.projectData.filtration.internalGenerationPM25, // Use window.projectData
+            ductTypeSecondary: window.projectData.ductsAndGrilles.ductTypeSecondary, // Use window.projectData
+            grilleFaceVelocity: window.projectData.ductsAndGrilles.grilleFaceVelocity, // Use window.projectData
+            flexibleDuctNominalDiameter: window.projectData.ductsAndGrilles.flexibleDuctNominalDiameter, // Novo campo
+            fanOutletVelocity: window.projectData.ductsAndGrilles.fanOutletVelocity // Use window.projectData
+        };
+
+        for (const id in elementsToUpdate) {
+            const el = document.getElementById(id);
+            if (el) {
+                if (el.type === 'checkbox') {
+                    el.checked = elementsToUpdate[id];
+                } else {
+                    el.value = elementsToUpdate[id];
+                }
+            }
+        }
+        
+        renderFloorsInterface(); // Renderiza a interface de pavimentos e salas com os dados carregados
+        renderSecondaryDuctsConfig(); // Renderiza a configuração dos ramais secundários
+        updateSecondaryDuctTotalFlows(); // Garante que as vazões totais sejam atualizadas após o carregamento
+        renderSimulationPoints(); // Renderiza os pontos de simulação carregados
+
+        // Exibe os cálculos, simulação e filtros se houver dados
+        if(window.projectData.calculations && Object.keys(window.projectData.calculations.byRoom).length > 0) { // Use window.projectData
+            displayCalculationsByLevel('sala');
+        } else {
+            document.getElementById('calculationContent').innerHTML = `<div class="card" style="text-align:center;padding:40px"><h3>🧮 Nenhum cálculo disponível!</h3><p>Clique em "⚡ Executar Cálculos Completos".</p><button class="btn btn-warning" onclick="calculateAllLevels()">⚡ Executar Cálculos</button></div>`;
+        }
+        // Chamada atualizada para displaySimulationResults
+        if (window.projectData.simulation && window.projectData.simulation.results) displaySimulationResults(window.projectData.simulation.results); 
+        if (window.projectData.filtration && window.projectData.filtration.results) displayFilterResults(); // Use window.projectData
+        if (window.projectData.system && window.projectData.system.comparisonResults) runSystemComparison(); // Use window.projectData
+        
+        showSection('projeto'); // Volta para a aba de projeto
+    };
+
+    window.deleteAnalysisFromFirestore = async function(analysisId) { // Made global
+        const confirm = await showConfirmationModal('Confirmar Exclusão', 'Tem certeza que deseja excluir esta análise da nuvem?');
+        if (confirm) {
+            if (!db) return;
+            const analysisRef = doc(db, `artifacts/${appId}/public/data/hvac_analyses`, analysisId);
+            try {
+                await deleteDoc(analysisRef);
+                showInfoModal('✅ Excluído!', 'Análise excluída da nuvem.');
+                loadAnalysesHistory();
+            }
+            catch (e) {
+                console.error("Error deleting document: ", e);
+                showInfoModal('Erro de Exclusão', `Falha ao excluir: ${e.message}`);
+            }
+        }
+    }
+
+    resetProjectData();
+
+    // Firebase Initialization (only if __firebase_config is defined)
+    if (typeof __firebase_config !== 'undefined') {
+        try {
+            const firebaseConfig = JSON.parse(__firebase_config);
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            isFirebaseEnabled = true;
+
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    userId = user.uid;
+                    console.log("Firebase authenticated. User ID:", userId);
+                    loadAnalysesHistory(); // Load history once authenticated
+                } else {
+                    console.log("Firebase not authenticated. Signing in anonymously...");
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined') {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                    } catch (error) {
+                        console.error("Error during anonymous sign-in:", error);
+                        showInfoModal('Erro de Autenticação', 'Não foi possível autenticar com o Firebase. O histórico na nuvem pode não funcionar.');
+                    }
+                }
+            });
+        } catch (e) {
+            console.error("Firebase initialization failed:", e);
+            showInfoModal('Erro de Configuração', 'A configuração do Firebase é inválida. O histórico na nuvem não estará disponível.');
+            isFirebaseEnabled = false;
+            document.getElementById('cloudHistoryCard').innerHTML = '<div class="card" style="text-align:center;padding:40px"><h3>Recurso Indisponível</h3><p>Erro na configuração do Firebase. O histórico na nuvem não está disponível.</p></div>';
+        }
+    } else {
+        console.log("Firebase config not found. Running in local mode only.");
+        document.getElementById('cloudHistoryCard').innerHTML = '<div class="card" style="text-align:center;padding:40px"><h3>Recurso Indisponível</h3><p>O histórico na nuvem é um recurso online e não está disponível em modo local (configuração do Firebase ausente).</p></div>';
+    }
+
+    // Função para popular o dropdown de tipos de ambiente de exaustão
+    window.populateExhaustRoomTypes = function() { // Made global
+        const select = document.getElementById('exhaustRoomType');
+        select.innerHTML = '<option value="">Selecione um Ambiente</option>';
+        for (const key in window.exhaustRates) { // Acessando via window
+            const option = document.createElement('option');
+            option.value = key;
+            option.textContent = window.exhaustRates[key].name; // Acessando via window
+            select.appendChild(option);
+        }
+        window.updateExhaustUI(); // Atualiza a UI inicial para o ambiente selecionado (ou vazio)
+    }
+
+    // Função para atualizar a UI de exaustão com base no tipo de ambiente selecionado
+    window.updateExhaustUI = function() { // Made global
+        const selectedKey = document.getElementById('exhaustRoomType').value;
+        const exhaustUnitsGroup = document.getElementById('exhaustUnitsGroup');
+        const exhaustAreaGroup = document.getElementById('exhaustAreaGroup');
+        const exhaustResults = document.getElementById('exhaustResults');
+
+        exhaustUnitsGroup.style.display = 'none';
+        exhaustAreaGroup.style.display = 'none';
+        exhaustResults.innerHTML = '<p style="text-align:center;">Selecione um ambiente e insira os dados para calcular a vazão de exaustão.</p>';
+
+        if (selectedKey) {
+            const roomData = window.exhaustRates[selectedKey]; // Acessando via window
+            if (roomData.Ls_unidade) {
+                exhaustUnitsGroup.style.display = 'block';
+            }
+            if (roomData.Ls_m2) {
+                exhaustAreaGroup.style.display = 'block';
+            }
+        }
+    }
+
+    // Função para calcular a vazão de exaustão
+    window.calculateExhaustRate = function() { // Made global
+        const selectedKey = document.getElementById('exhaustRoomType').value;
+        const exhaustUnits = parseFloat(document.getElementById('exhaustUnits').value);
+        const exhaustArea = parseFloat(document.getElementById('exhaustArea').value);
+        const exhaustResults = document.getElementById('exhaustResults');
+
+        if (!selectedKey) {
+            showInfoModal('Erro', 'Por favor, selecione um ambiente específico.');
+            return;
+        }
+
+        const roomData = window.exhaustRates[selectedKey]; // Acessando via window
+        let calculatedRate = 0;
+        let calculationDetails = [];
+        let notesHtml = '';
+
+        if (roomData.Ls_unidade) {
+            if (isNaN(exhaustUnits) || exhaustUnits <= 0) {
+                showInfoModal('Erro', 'Por favor, insira um número de unidades válido para este ambiente.');
+                return;
+            }
+            let ratePerUnit = Array.isArray(roomData.Ls_unidade) ? roomData.Ls_unidade[1] : roomData.Ls_unidade; // Usa o valor máximo da faixa
+            calculatedRate += ratePerUnit * exhaustUnits;
+            calculationDetails.push(`Vazão por unidade: ${Array.isArray(roomData.Ls_unidade) ? roomData.Ls_unidade[0] + '-' + roomData.Ls_unidade[1] : roomData.Ls_unidade} L/s/unidade`);
+            calculationDetails.push(`Número de unidades: ${exhaustUnits}`);
+        }
+
+        if (roomData.Ls_m2) {
+            if (isNaN(exhaustArea) || exhaustArea <= 0) {
+                showInfoModal('Erro', 'Por favor, insira uma área válida para este ambiente.');
+                return;
+            }
+            calculatedRate += roomData.Ls_m2 * exhaustArea;
+            calculationDetails.push(`Vazão por área: ${roomData.Ls_m2} L/s/m²`);
+            calculationDetails.push(`Área: ${exhaustArea} m²`);
+        }
+
+        if (roomData.notes && roomData.notes.length > 0) {
+            notesHtml += '<h4>Notas da Norma (ABNT NBR 16401-3, Tabela 2):</h4><ul>';
+            roomData.notes.forEach(noteKey => {
+                const detail = window.exhaustNotesDetails[noteKey]; // Acessando via window
+                if (detail) {
+                    notesHtml += `<li><strong>Nota ${noteKey}:</strong> ${detail}</li>`;
+                }
+            });
+            notesHtml += '</ul>';
+        } else {
+            notesHtml = '<p>Nenhuma nota específica da norma para este ambiente.</p>';
+        }
+
+        exhaustResults.innerHTML = `
+            <h3>Resultados para ${roomData.name}</h3>
+            <p><strong>Vazão de Exaustão Mínima Calculada:</strong> ${calculatedRate.toFixed(2)} L/s</p>
+            <p style="font-size:0.9em; color:#6c757d;">${calculationDetails.join('<br>')}</p>
+            ${notesHtml}
+        `;
+    }
+
+    // Initial render when the page loads
+    document.addEventListener('DOMContentLoaded', () => {
+        showSection('projeto'); // Show project section by default
+        renderFloorsInterface(); // Render initial empty floor interface
+        renderSecondaryDuctsConfig(); // Render initial empty secondary duct config
+        renderSimulationPoints(); // Render initial empty simulation points
+        populateExhaustRoomTypes(); // Popula o dropdown da nova aba
+    });
+
+</script>
+</body>
+</html>
